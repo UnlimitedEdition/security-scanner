@@ -152,7 +152,7 @@
     var route = href.slice(2).replace(/\.html(?=#|\?|$)/, '');
     if (guides.includes(route)) return (lang === 'en' ? '/en/' : '/') + route;
     if (!pageLocale) return href;
-    return route === 'index' ? '/' : '/' + route;
+    return route === 'index' ? (lang === 'en' ? '/en' : '/') : '/' + route;
   }
   var fname = path.split('/').pop() || 'index.html';
   function isActive(cat) {
@@ -491,6 +491,7 @@
   // --- LANGUAGE TOGGLE ---
   function _blogSetLang(lang) {
     // Toggle lang-en class without wiping other body classes
+    if (path === '/' || path === '/index.html') document.documentElement.lang = lang;
     document.body.classList.toggle('lang-en', lang === 'en');
     document.querySelectorAll('.lang-btn').forEach(function(b) {
       var bLang = b.getAttribute('data-lang') || b.textContent.toLowerCase();
@@ -513,13 +514,15 @@
   if (pageLocale) {
     _blogSetLang(pageLocale);
   } else {
-    try {
-      var saved = localStorage.getItem('wss-lang');
-      if (saved === 'en') {
-        if (window.setLang && window.setLang !== _blogSetLang) window.setLang('en');
-        _blogSetLang('en');
-      }
-    } catch(e) {}
+    var requestedLang = (path === '/' || path === '/index.html') ? new URLSearchParams(location.search).get('lang') : null;
+    var useExplicitLang = requestedLang === 'en' || requestedLang === 'sr';
+    var savedLang = null;
+    try { savedLang = localStorage.getItem('wss-lang'); } catch(e) {}
+    var initialLang = useExplicitLang ? requestedLang : (savedLang === 'en' ? 'en' : null);
+    if (initialLang) {
+      if (window.setLang && window.setLang !== _blogSetLang) window.setLang(initialLang);
+      _blogSetLang(initialLang);
+    }
   }
 
   // Bind all lang buttons via delegation
