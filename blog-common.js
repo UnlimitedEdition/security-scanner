@@ -144,6 +144,16 @@
 
   // --- Detect active category from URL ---
   var path = location.pathname;
+  var pageLocale = document.documentElement.getAttribute('data-page-locale');
+  var guides = ['blog-security', 'blog-seo', 'blog-performance', 'blog-gdpr'];
+
+  function localizedHref(href, lang) {
+    if (!href.startsWith('./')) return href;
+    var route = href.slice(2).replace(/\.html(?=#|\?|$)/, '');
+    if (guides.includes(route)) return (lang === 'en' ? '/en/' : '/') + route;
+    if (!pageLocale) return href;
+    return route === 'index' ? '/' : '/' + route;
+  }
   var fname = path.split('/').pop() || 'index.html';
   function isActive(cat) {
     if (cat === 'home') return fname === 'index.html' || fname === '' || fname === '/';
@@ -162,6 +172,7 @@
     if (attrs) Object.keys(attrs).forEach(function(k) {
       if (k === 'className') e.className = attrs[k];
       else if (k === 'textContent') e.textContent = attrs[k];
+      else if (k === 'href' && pageLocale) e.setAttribute(k, localizedHref(attrs[k], pageLocale));
       else e.setAttribute(k, attrs[k]);
     });
     if (children) children.forEach(function(c) {
@@ -180,6 +191,7 @@
 
   function navLink(href, srText, enText, active) {
     var a = el('a', { href: href, className: active ? 'active' : '' });
+    if (guides.includes(href.replace(/^\.\//, '').replace(/\.html$/, ''))) a.setAttribute('data-guide-href', href);
     a.appendChild(srSpan(srText, enText));
     return a;
   }
@@ -241,12 +253,14 @@
   nav.appendChild(proCta);
 
   // Lang toggle in nav
-  var langToggle = el('div', { className: 'lang-toggle' });
-  var btnSr = el('button', { className: 'lang-btn active', 'data-lang': 'sr' }, ['SR']);
-  var btnEn = el('button', { className: 'lang-btn', 'data-lang': 'en' }, ['EN']);
-  langToggle.appendChild(btnSr);
-  langToggle.appendChild(btnEn);
-  nav.appendChild(langToggle);
+  if (!pageLocale) {
+    var langToggle = el('div', { className: 'lang-toggle' });
+    var btnSr = el('button', { className: 'lang-btn active', 'data-lang': 'sr' }, ['SR']);
+    var btnEn = el('button', { className: 'lang-btn', 'data-lang': 'en' }, ['EN']);
+    langToggle.appendChild(btnSr);
+    langToggle.appendChild(btnEn);
+    nav.appendChild(langToggle);
+  }
   headerInner.appendChild(nav);
 
   var headerEl = el('header', { className: 'site-header' });
@@ -470,7 +484,7 @@
   // This gives all blog pages the same full GDPR V2 panel as index.html.
   if (!window._cookieConsentLoaded && !document.querySelector('script[src*="cookie-consent.js"]')) {
     var ccScript = document.createElement('script');
-    ccScript.src = './cookie-consent.js';
+    ccScript.src = pageLocale ? '/cookie-consent.js' : './cookie-consent.js';
     document.head.appendChild(ccScript);
   }
 
@@ -482,7 +496,12 @@
       var bLang = b.getAttribute('data-lang') || b.textContent.toLowerCase();
       b.classList.toggle('active', bLang === lang);
     });
-    try { localStorage.setItem('wss-lang', lang); } catch(e) {}
+    document.querySelectorAll('[data-guide-href]').forEach(function(link) {
+      link.setAttribute('href', localizedHref(link.getAttribute('data-guide-href'), lang));
+    });
+    if (!pageLocale) {
+      try { localStorage.setItem('wss-lang', lang); } catch(e) {}
+    }
   }
 
   // Restore saved language
@@ -491,15 +510,17 @@
   // _blogSetLang (which toggles body.lang-en for CSS-based .sr/.en spans).
   // Calling only _blogSetLang leaves data-sr/data-en elements stuck in Serbian
   // after the user picks EN and refreshes the page.
-  try {
-    var saved = localStorage.getItem('wss-lang');
-    if (saved === 'en') {
-      if (window.setLang && window.setLang !== _blogSetLang) {
-        window.setLang('en');
+  if (pageLocale) {
+    _blogSetLang(pageLocale);
+  } else {
+    try {
+      var saved = localStorage.getItem('wss-lang');
+      if (saved === 'en') {
+        if (window.setLang && window.setLang !== _blogSetLang) window.setLang('en');
+        _blogSetLang('en');
       }
-      _blogSetLang('en');
-    }
-  } catch(e) {}
+    } catch(e) {}
+  }
 
   // Bind all lang buttons via delegation
   // If page defines its own window.setLang (index.html), call that instead
@@ -605,7 +626,7 @@
     if (licenseKey) {
       var proBtn = document.getElementById('nav-pro-cta');
       if (proBtn) {
-        proBtn.setAttribute('href', './account.html');
+        proBtn.setAttribute('href', localizedHref('./account.html', pageLocale));
         proBtn.textContent = '';
         var isAccountPage = (location.pathname.indexOf('account') !== -1);
         if (isAccountPage) {

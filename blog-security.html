@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" data-page-locale="sr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bezbednost sajta: vodič za vlasnike i programere</title>
   <meta name="description" content="Od HTTPS-a i zaglavlja do zaštite aplikacije: izaberite vodič za konkretan problem i saznajte šta prvo treba proveriti.">
-  <meta name="keywords" content="web bezbednost, bezbednost sajta, bezbednost web sajta, zastita sajta, zastita web sajta, sajt bezbednost, provera bezbednosti, XSS napad, SQL injection, CSRF napad, OWASP Top 10, kako zastititi sajt, kako zastititi web sajt, website security, web security, website security guide, web security tutorial, XSS attack, SQL injection attack, CSRF attack, how to secure website, how to protect website, website protection, SSL security, security headers, DNS security, port scanning, API security, web application security, web app security, hacking prevention, cyber security website, site security check">
+
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://security-skener.gradovi.rs/blog-security">
-  <link rel="alternate" hreflang="sr" href="https://security-skener.gradovi.rs/blog-security">
-  <link rel="alternate" hreflang="x-default" href="https://security-skener.gradovi.rs/blog-security">
-  <meta property="og:type" content="article">
+
+
+  <link rel="alternate" hreflang="sr" href="https://security-skener.gradovi.rs/blog-security"><link rel="alternate" hreflang="en" href="https://security-skener.gradovi.rs/en/blog-security"><link rel="alternate" hreflang="x-default" href="https://security-skener.gradovi.rs/blog-security"><meta property="og:type" content="article">
   <meta property="og:title" content="Bezbednost sajta: vodič za vlasnike i programere">
   <meta property="og:description" content="Od HTTPS-a i zaglavlja do zaštite aplikacije: izaberite vodič za konkretan problem i saznajte šta prvo treba proveriti.">
   <meta property="og:url" content="https://security-skener.gradovi.rs/blog-security">
@@ -20,92 +20,63 @@
   <meta property="og:image" content="https://security-skener.gradovi.rs/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Website Security Guide / Bezbednost sajta — Kompletni vodic — Web Security Scanner">
+  <meta property="og:image:alt" content="Web Security Scanner">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bezbednost sajta: vodič za vlasnike i programere">
   <meta name="twitter:description" content="Od HTTPS-a i zaglavlja do zaštite aplikacije: izaberite vodič za konkretan problem i saznajte šta prvo treba proveriti.">
   <meta name="twitter:image" content="https://security-skener.gradovi.rs/og-image.png">
   <script type="application/ld+json">
-  {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-          {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://security-skener.gradovi.rs/"
-          },
-          {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Bezbednost sajta — Kompletni vodic za web sigurnost",
-              "item": "https://security-skener.gradovi.rs/blog-security"
-          }
-      ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Bezbednost sajta — Kompletni vodic za web sigurnost",
-    "author": {"@type": "Person", "name": "Toske", "url": "https://toske-programer.web.app"},
-    "publisher": {"@type": "Organization", "name": "Web Security Scanner", "logo": {"@type": "ImageObject", "url": "https://security-skener.gradovi.rs/logo.png"}},
-    "datePublished": "2026-04-08",
-    "dateModified": "2026-04-09",
-    "description": "Complete web security guide: most common attacks, hack consequences, protection tactics, 8 detailed tutorials. · Kompletni vodic za web bezbednost: najcesci napadi, posledice hakovanja, zastita i 8 detaljnih vodica.",
-    "inLanguage": ["sr-RS", "en-US"],
-    "keywords": "web bezbednost, bezbednost sajta, XSS, SQL injection, CSRF, OWASP, website security, web security guide, SSL, security headers, DNS, API security",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://security-skener.gradovi.rs/blog-security"
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Početna",
+      "item": "https://security-skener.gradovi.rs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bezbednost sajta: vodič za vlasnike i programere",
+      "item": "https://security-skener.gradovi.rs/blog-security"
     }
-  }
+  ]
+}
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Koji su najcesci napadi na web sajtove?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Najcesci napadi su SQL Injection (ubacivanje malicioznog SQL koda), XSS (Cross-Site Scripting — ubacivanje JavaScript-a), CSRF (falsifikovanje zahteva), phishing i DDoS napadi. OWASP Top 10 lista definise najkriticnije web ranjivosti."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Kako da zastitim svoj sajt od hakera?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Koristite HTTPS sa validnim SSL sertifikatom, postavite bezbednosne HTTP headere (CSP, HSTS, X-Frame-Options), redovno azurirajte softver, koristite jake lozinke sa 2FA, i redovno skenirajte sajt za ranjivosti."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Da li su mali sajtovi meta napada?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Da, automatski botovi skeniraju milione sajtova dnevno trazeci poznate ranjivosti, bez obzira na velicinu sajta. Mali sajtovi su cesto laksa meta jer imaju slabiju zastitu."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Koliko kosta hakovanje sajta?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Prema IBM izvestaju, prosecna cena data breach-a u 2023. je $4.45 miliona. Za male firme troskovi ukljucuju oporavak, gubitak klijenata, pravne posledice i potencijalne GDPR kazne do 4% globalnog prometa."
-        }
-      }
-    ]
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bezbednost sajta — vodič za vlasnike i programere",
+  "author": {
+    "@type": "Person",
+    "name": "Toske",
+    "url": "https://toske-programer.web.app"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Web Security Scanner",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://security-skener.gradovi.rs/logo.png"
+    }
+  },
+  "datePublished": "2026-04-08",
+  "dateModified": "2026-12-07",
+  "description": "Od HTTPS-a i zaglavlja do zaštite aplikacije: izaberite vodič za konkretan problem i saznajte šta prvo treba proveriti.",
+  "inLanguage": "sr",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://security-skener.gradovi.rs/blog-security"
   }
+}
   </script>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./blog-common.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog-common.css">
   <style>
     .article-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
     .article-card { background: #12152a; border: 1px solid #252a4a; border-radius: 10px; padding: 1.2rem; transition: all 0.2s; text-decoration: none; display: block; }
@@ -118,14 +89,13 @@
 <body>
 <div class="blog-layout">
   <aside class="timeline-nav">
-    <div class="sr"><div class="timeline-title">Sadrzaj</div><ol id="timeline-sr"></ol></div>
-    <div class="en"><div class="timeline-title">Contents</div><ol id="timeline-en"></ol></div>
+    <div class="sr"><div class="timeline-title">Sadržaj</div><ol id="timeline-sr"></ol></div>
+
   </aside>
   <main class="blog-content">
 
-  <!-- SERBIAN -->
-  <div class="sr">
-    <h1>Bezbednost sajta &mdash; Kompletni vodic</h1>
+  <nav class="guide-language" aria-label="Jezik stranice"><a href="/blog-security" lang="sr" hreflang="sr" aria-current="page">Srpski</a><a href="/en/blog-security" lang="en" hreflang="en">English</a></nav><div class="sr">
+    <h1>Bezbednost sajta — vodič za vlasnike i programere</h1>
     <p><a href="/video-wordpress-bezbednost">Pogledajte video: bezbedna ažuriranja WordPress sajta</a> · pregled poglavlja i praktične provere za vlasnike.</p>
     <p class="subtitle">Sve sto treba da znate o web bezbednosti: napadi, zastita i 8 detaljnih vodicaa</p>
     <p class="direct-answer">Bezbednost sajta obuhvata sve mere koje sajt stite od neovlascenog pristupa, kradje podataka i napada poput SQL Injection-a, XSS-a i CSRF-a — i vazna je za sajtove svih velicina, jer automatizovani botovi dnevno skeniraju 30.000+ novih meta bez obzira na popularnost. Ovaj vodic objasnjava najcesce napade, posledice hakovanja i vodi ka 8 detaljnih tutorijala plus besplatnom skeniranju vaseg sajta.</p>
@@ -137,21 +107,21 @@
       <div class="stat-card"><div class="stat-num">240+</div><div class="stat-label">Automatskih provera</div></div>
     </div>
 
-    <h2 id="sec1">1. Sta je web bezbednost?</h2>
-    <p>Web bezbednost obuhvata sve mere i prakse koje stite veb sajtove i web aplikacije od neovlascenog pristupa, krade podataka i zlonamernih napada. U danasnje vreme, kada se sve vise posla, komunikacije i transakcija obavlja online, bezbednost veb sajta nije luksuz &mdash; vec apsolutna neophodnost.</p>
+    <span id="sec1e" aria-hidden="true"></span><h2 id="sec1">1. Sta je web bezbednost?</h2>
+    <p>Web bezbednost obuhvata sve mere i prakse koje stite veb sajtove i web aplikacije od neovlascenog pristupa, krade podataka i zlonamernih napada. U danasnje vreme, kada se sve vise posla, komunikacije i transakcija obavlja online, bezbednost veb sajta nije luksuz — vec apsolutna neophodnost.</p>
     <p>Cak i mali sajtovi su meta napada. Automatski botovi skeniraju milione sajtova dnevno trazeci ranjivosti, bez obzira na velicinu ili popularnost sajta.</p>
-    <div class="callout callout-danger"><strong>Statistika:</strong> Prema Sophos izvestaju, 30,000+ web sajtova bude hakovano svakoga dana. Vecina napada je automatizovana &mdash; botovi ne biraju mete po velicini.</div>
+    <div class="callout callout-danger"><strong>Statistika:</strong> Prema Sophos izvestaju, 30,000+ web sajtova bude hakovano svakoga dana. Vecina napada je automatizovana — botovi ne biraju mete po velicini.</div>
 
-    <h2 id="sec2">2. Najcesci napadi na veb sajtove</h2>
+    <span id="sec2e" aria-hidden="true"></span><h2 id="sec2">2. Najcesci napadi na veb sajtove</h2>
     <p>Razumevanje pretnji je prvi korak ka zastiti. Evo najcescih tipova napada:</p>
     <ul>
-      <li><strong><a href="./blog-security-sql.html">SQL Injection</a></strong> &mdash; napadac ubacuje maliciozni SQL kod kroz forme na sajtu i moze pristupiti celoj bazi podataka, ukljucujuci korisnicke naloge i lozinke.</li>
-      <li><strong><a href="./blog-security-xss.html">Cross-Site Scripting (XSS)</a></strong> &mdash; zlonameran JavaScript kod se ubacuje na stranicu i izvrsava u browseru posetilaca, kradeci kolacice, sesije ili preusmeravajuci korisnike.</li>
-      <li><strong><a href="./blog-security-csrf.html">Cross-Site Request Forgery (CSRF)</a></strong> &mdash; napadac navodi korisnika da nesvesno izvrsi neku akciju na sajtu na kom je ulogovan.</li>
-      <li><strong>Phishing</strong> &mdash; lazne stranice ili mejlovi koji imitiraju legitimne servise kako bi ukrali korisnicke kredencijale.</li>
-      <li><strong>DDoS napadi</strong> &mdash; masovni zahtevi koji preopterecuju server i cine sajt nedostupnim za prave korisnike.</li>
-      <li><strong><a href="./blog-security-dns.html">DNS napadi</a></strong> &mdash; DNS spoofing, cache poisoning i email spoofing bez SPF/DMARC zastite.</li>
-      <li><strong><a href="./blog-security-malware.html">Malware / Backdoor-ovi</a></strong> &mdash; zlonameran kod ubacen u sajt: cryptojacking, SEO spam, skriveni iframe-ovi, webshell-ovi.</li>
+      <li><strong><a href="/blog-security-sql">SQL Injection</a></strong> — napadac ubacuje maliciozni SQL kod kroz forme na sajtu i moze pristupiti celoj bazi podataka, ukljucujuci korisnicke naloge i lozinke.</li>
+      <li><strong><a href="/blog-security-xss">Cross-Site Scripting (XSS)</a></strong> — zlonameran JavaScript kod se ubacuje na stranicu i izvrsava u browseru posetilaca, kradeci kolacice, sesije ili preusmeravajuci korisnike.</li>
+      <li><strong><a href="/blog-security-csrf">Cross-Site Request Forgery (CSRF)</a></strong> — napadac navodi korisnika da nesvesno izvrsi neku akciju na sajtu na kom je ulogovan.</li>
+      <li><strong>Phishing</strong> — lazne stranice ili mejlovi koji imitiraju legitimne servise kako bi ukrali korisnicke kredencijale.</li>
+      <li><strong>DDoS napadi</strong> — masovni zahtevi koji preopterecuju server i cine sajt nedostupnim za prave korisnike.</li>
+      <li><strong><a href="/blog-security-dns">DNS napadi</a></strong> — DNS spoofing, cache poisoning i email spoofing bez SPF/DMARC zastite.</li>
+      <li><strong><a href="/blog-security-malware">Malware / Backdoor-ovi</a></strong> — zlonameran kod ubacen u sajt: cryptojacking, SEO spam, skriveni iframe-ovi, webshell-ovi.</li>
     </ul>
     <table>
       <tr><th>Napad</th><th>OWASP 2021</th><th>Uticaj</th></tr>
@@ -161,293 +131,123 @@
       <tr><td>Broken Access</td><td>#1 (A01)</td><td>Pristup zabranjenim resursima</td></tr>
     </table>
 
-    <h2 id="sec3">3. Posledice hakovanja</h2>
+    <span id="sec3e" aria-hidden="true"></span><h2 id="sec3">3. Posledice hakovanja</h2>
     <p>Posledice uspesnog napada mogu biti razorne i dalekosezne:</p>
     <ul>
-      <li><strong>Gubitak podataka</strong> &mdash; licni podaci korisnika, finansijske informacije i poslovna dokumenta mogu biti ukradeni ili obrisani.</li>
-      <li><strong>Steta po reputaciju</strong> &mdash; poverenje korisnika je tesko povratiti. Google moze oznaciti sajt kao nesiguran.</li>
-      <li><strong>Finansijski gubici</strong> &mdash; troskovi oporavka, pravne posledice, gubitak prihoda i potencijalne GDPR kazne do 4% globalnog prometa.</li>
-      <li><strong>SEO penali</strong> &mdash; Google kaznjava hakovane sajtove snizenjem ranga, sto moze trajati mesecima.</li>
-      <li><strong>Pravna odgovornost</strong> &mdash; pod GDPR regulativom, kompanija je odgovorna za zastitu korisnickih podataka.</li>
+      <li><strong>Gubitak podataka</strong> — licni podaci korisnika, finansijske informacije i poslovna dokumenta mogu biti ukradeni ili obrisani.</li>
+      <li><strong>Steta po reputaciju</strong> — poverenje korisnika je tesko povratiti. Google moze oznaciti sajt kao nesiguran.</li>
+      <li><strong>Finansijski gubici</strong> — troskovi oporavka, pravne posledice, gubitak prihoda i potencijalne GDPR kazne do 4% globalnog prometa.</li>
+      <li><strong>SEO penali</strong> — Google kaznjava hakovane sajtove snizenjem ranga, sto moze trajati mesecima.</li>
+      <li><strong>Pravna odgovornost</strong> — pod GDPR regulativom, kompanija je odgovorna za zastitu korisnickih podataka.</li>
     </ul>
     <div class="callout callout-warn"><strong>Primer:</strong> British Airways je 2018. platio 20 miliona funti kazne nakon sto je XSS napad kompromitovao 380,000 platnih kartica.</div>
 
-    <h2 id="sec4">4. Kako da zastitite svoj sajt</h2>
+    <span id="sec4e" aria-hidden="true"></span><h2 id="sec4">4. Kako da zastitite svoj sajt</h2>
     <p>Postoje konkretni koraci koje mozete preduzeti vec danas:</p>
     <ul>
-      <li><strong><a href="./blog-security-ssl.html">SSL/TLS sertifikat</a></strong> &mdash; koristite HTTPS za enkripciju podataka. Besplatni sertifikati su dostupni putem Let's Encrypt.</li>
-      <li><strong><a href="./blog-security-headers.html">Bezbednosni HTTP headeri</a></strong> &mdash; implementirajte CSP, HSTS, X-Frame-Options i druge headere koji stite od napada.</li>
-      <li><strong>Jake lozinke i 2FA</strong> &mdash; koristite duge, jedinstvene lozinke i dvofaktorsku autentifikaciju.</li>
-      <li><strong>Redovno azuriranje</strong> &mdash; odrzavajte CMS, plugine i sve zavisnosti azurnim.</li>
-      <li><strong>Backup strategija</strong> &mdash; pravite redovne rezervne kopije na zasebnoj lokaciji.</li>
-      <li><strong><a href="./blog-security-api.html">API bezbednost</a></strong> &mdash; zastitite API endpointe autentifikacijom, rate limiting-om i validacijom.</li>
-      <li><strong><a href="./blog-security-ports.html">Zatvaranje portova</a></strong> &mdash; skenirajte i zatvorite nepotrebne otvorene portove na serveru.</li>
+      <li><strong><a href="/blog-security-ssl">SSL/TLS sertifikat</a></strong> — koristite HTTPS za enkripciju podataka. Besplatni sertifikati su dostupni putem Let's Encrypt.</li>
+      <li><strong><a href="/blog-security-headers">Bezbednosni HTTP headeri</a></strong> — implementirajte CSP, HSTS, X-Frame-Options i druge headere koji stite od napada.</li>
+      <li><strong>Jake lozinke i 2FA</strong> — koristite duge, jedinstvene lozinke i dvofaktorsku autentifikaciju.</li>
+      <li><strong>Redovno azuriranje</strong> — odrzavajte CMS, plugine i sve zavisnosti azurnim.</li>
+      <li><strong>Backup strategija</strong> — pravite redovne rezervne kopije na zasebnoj lokaciji.</li>
+      <li><strong><a href="/blog-security-api">API bezbednost</a></strong> — zastitite API endpointe autentifikacijom, rate limiting-om i validacijom.</li>
+      <li><strong><a href="/blog-security-ports">Zatvaranje portova</a></strong> — skenirajte i zatvorite nepotrebne otvorene portove na serveru.</li>
     </ul>
 
-    <h2 id="sec5">5. Nasi detaljni vodici</h2>
+    <span id="sec5e" aria-hidden="true"></span><h2 id="sec5">5. Nasi detaljni vodici</h2>
     <p>Svaki aspekt web bezbednosti smo obradili u posebnom, detaljnom vodicu:</p>
     <div class="article-cards">
-      <a href="./blog-security-ssl.html" class="article-card">
+      <a href="/blog-security-ssl" class="article-card">
         <span class="card-tag">HTTPS</span>
         <h3>SSL/TLS Sertifikati</h3>
         <p>Kompletni vodic za HTTPS enkripciju: tipovi sertifikata, Let's Encrypt, HSTS, TLS 1.3 konfiguracija.</p>
       </a>
-      <a href="./blog-security-headers.html" class="article-card">
+      <a href="/blog-security-headers" class="article-card">
         <span class="card-tag">Headers</span>
         <h3>HTTP Security Headers</h3>
         <p>7 obaveznih headera: CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy i COOP.</p>
       </a>
-      <a href="./blog-security-xss.html" class="article-card">
+      <a href="/blog-security-xss" class="article-card">
         <span class="card-tag">XSS</span>
         <h3>Cross-Site Scripting</h3>
         <p>3 tipa XSS-a, realni primeri napada (Samy worm, BA), zastita: CSP, HttpOnly, DOMPurify.</p>
       </a>
-      <a href="./blog-security-sql.html" class="article-card">
+      <a href="/blog-security-sql" class="article-card">
         <span class="card-tag">SQLi</span>
         <h3>SQL Injection</h3>
         <p>Tipovi SQL injection-a, prepared statements, ORM zastita, WAF i testiranje sa OWASP ZAP.</p>
       </a>
-      <a href="./blog-security-csrf.html" class="article-card">
+      <a href="/blog-security-csrf" class="article-card">
         <span class="card-tag">CSRF</span>
         <h3>CSRF Napadi</h3>
         <p>Kako CSRF funkcionise, realni primeri (Gmail, Netflix), CSRF tokeni i SameSite kolacici.</p>
       </a>
-      <a href="./blog-security-dns.html" class="article-card">
+      <a href="/blog-security-dns" class="article-card">
         <span class="card-tag">DNS</span>
         <h3>DNS Bezbednost</h3>
         <p>SPF, DMARC, DNSSEC konfiguracija, DNS napadi i zastita email-a od spoofing-a.</p>
       </a>
-      <a href="./blog-security-ports.html" class="article-card">
+      <a href="/blog-security-ports" class="article-card">
         <span class="card-tag">Ports</span>
         <h3>Port Skeniranje</h3>
         <p>Top 10 kriticnih portova, Nmap skeniranje, firewall konfiguracija i zastita servera.</p>
       </a>
-      <a href="./blog-security-api.html" class="article-card">
+      <a href="/blog-security-api" class="article-card">
         <span class="card-tag">API</span>
         <h3>API Bezbednost</h3>
         <p>OWASP API Top 10, autentifikacija, rate limiting, input validacija i JWT bezbednost.</p>
       </a>
-      <a href="./blog-security-malware.html" class="article-card">
+      <a href="/blog-security-malware" class="article-card">
         <span class="card-tag">Malware</span>
         <h3>Malware Detekcija</h3>
         <p>Tipovi malvera, cryptojacking, SEO spam, backdoor-ovi, kako prepoznati i ocistiti zarazen sajt.</p>
       </a>
-      <a href="./blog-security-malware-recovery.html" class="article-card">
+      <a href="/blog-security-malware-recovery" class="article-card">
         <span class="card-tag">Recovery</span>
         <h3>Oporavak Nakon Hakovanja</h3>
         <p>Korak-po-korak vodic: izolacija, ciscenje, uklanjanje sa blackliste, sprecavanje ponovne infekcije.</p>
       </a>
-      <a href="./blog-vibe-coding-security.html" class="article-card">
+      <a href="/blog-vibe-coding-security" class="article-card">
         <span class="card-tag">Vibe Coding</span>
         <h3>Bezbednost za Vibe Coding Projekte</h3>
         <p>Rizici AI-generisanog koda, config primeri za Next.js, Vercel i WordPress, kompletan zastitni workflow.</p>
       </a>
-      <a href="./blog-wordpress-security.html" class="article-card">
+      <a href="/blog-wordpress-security" class="article-card">
         <span class="card-tag">WordPress</span>
         <h3>WordPress Bezbednosni Sken</h3>
         <p>Zasto je WordPress meta broj 1 napadaca, ceste ranjivosti, rizici plugina i kako skenirati sajt.</p>
       </a>
-      <a href="./blog-vercel-security.html" class="article-card">
+      <a href="/blog-vercel-security" class="article-card">
         <span class="card-tag">Vercel</span>
         <h3>Vercel Bezbednosna Podesavanja</h3>
         <p>Security headeri, env varijable, zastita preview deploy-a i edge funkcije za Vercel projekte.</p>
       </a>
-      <a href="./blog-nextjs-security.html" class="article-card">
+      <a href="/blog-nextjs-security" class="article-card">
         <span class="card-tag">Next.js</span>
         <h3>Next.js Bezbednosna Checklista</h3>
         <p>API rute, middleware, CSP headeri, environment varijable, autentifikacija i CORS konfiguracija.</p>
       </a>
-      <a href="./blog-ai-code-security.html" class="article-card">
+      <a href="/blog-ai-code-security" class="article-card">
         <span class="card-tag">AI Kod</span>
         <h3>Da li je AI-generisan Kod Bezbedan?</h3>
         <p>Realni primeri ranjivosti iz Cursor, Copilot, Claude Code, Bolt i Lovable, sa pre-deploy checklistom.</p>
       </a>
-      <a href="./blog-first-website-security.html" class="article-card">
+      <a href="/blog-first-website-security" class="article-card">
         <span class="card-tag">Pocetnici</span>
         <h3>Kako da Zastitis Svoj Prvi Sajt</h3>
         <p>SSL setup, bezbednosni headeri i zastita lozinkom — korak po korak, bez potrebnog tehnickog znanja.</p>
       </a>
     </div>
 
-    <h2 id="sec6">6. Sta nas skener proverava</h2>
-    <p>Nas <a href="./index.html">Web Security Scanner</a> vrsi pasivnu analizu vaseg sajta sa 240+ automatskih provera. Za dublju proveru na tragove malvera i backdoor-a, probajte nas <a href="./malware.html">Malware Scanner</a> — 18 pasivnih provera sa dvojezicnim damage report-om. A ako vas zanima kako racunamo ocenu, pogledajte <a href="./blog-strictness-modes.html">4 nivoa strogosti skeniranja</a> (Basic, Standard, Strict, Paranoid).</p>
-    <ul>
-      <li>SSL/TLS sertifikat i HTTPS konfiguracija</li>
-      <li>7 kljucnih bezbednosnih HTTP headera</li>
-      <li>DNS bezbednost: SPF, DMARC, DNSSEC</li>
-      <li>11 osetljivih fajlova i direktorijuma</li>
-      <li>10 kriticnih portova</li>
-      <li>8 vulnerability pattern provera</li>
-      <li>JavaScript i API bezbednost</li>
-      <li>CORS konfiguracija i cookie bezbednost</li>
-    </ul>
-    <div class="callout"><strong>Besplatno i anonimno:</strong> Skeniranje ne zahteva registraciju i ne modifikuje vas sajt. Radi kao obican browser koji posecuje vasu stranicu.</div>
-    <a href="./index.html" class="cta">Skenirajte svoj sajt besplatno &rarr;</a>
-  </div>
+    <span id="sec6e" aria-hidden="true"></span><h2 id="sec6">6. Sta nas skener proverava</h2>
 
-  <!-- ENGLISH -->
-  <div class="en">
-    <h1>Website Security &mdash; Complete Guide</h1>
-    <p class="subtitle">Everything you need to know about web security: attacks, protection, and 8 detailed guides</p>
-    <p class="direct-answer">Web security covers every measure that protects a site from unauthorized access, data theft, and attacks like SQL Injection, XSS, and CSRF — and it matters for sites of every size, since automated bots scan 30,000+ new targets a day regardless of popularity. This guide explains the most common attacks, what a breach actually costs you, and links to 8 detailed tutorials plus a free scan of your own site.</p>
 
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num">$4.45M</div><div class="stat-label">Avg data breach cost (IBM 2023)</div></div>
-      <div class="stat-card"><div class="stat-num">30K+</div><div class="stat-label">Sites hacked daily</div></div>
-      <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">Detailed guides</div></div>
-      <div class="stat-card"><div class="stat-num">240+</div><div class="stat-label">Automated checks</div></div>
-    </div>
-
-    <h2 id="sec1e">1. What is web security?</h2>
-    <p>Web security encompasses all measures and practices that protect websites and web applications from unauthorized access, data theft, and malicious attacks. In today's world, website security is not a luxury &mdash; it is an absolute necessity.</p>
-    <p>Even small websites are targeted. Automated bots scan millions of sites daily looking for vulnerabilities, regardless of size or popularity.</p>
-    <div class="callout callout-danger"><strong>Statistic:</strong> According to Sophos, 30,000+ websites are hacked every day. Most attacks are automated &mdash; bots don't choose targets by size.</div>
-
-    <h2 id="sec2e">2. Most common web attacks</h2>
-    <p>Understanding threats is the first step toward protection:</p>
-    <ul>
-      <li><strong><a href="./blog-security-sql.html">SQL Injection</a></strong> &mdash; malicious SQL code injected through forms, accessing the entire database.</li>
-      <li><strong><a href="./blog-security-xss.html">XSS</a></strong> &mdash; malicious JavaScript injected into pages, stealing cookies and sessions.</li>
-      <li><strong><a href="./blog-security-csrf.html">CSRF</a></strong> &mdash; tricking users into performing unwanted actions on authenticated sites.</li>
-      <li><strong>Phishing</strong> &mdash; fake pages/emails mimicking legitimate services to steal credentials.</li>
-      <li><strong>DDoS</strong> &mdash; overwhelming servers with massive request floods.</li>
-      <li><strong><a href="./blog-security-dns.html">DNS attacks</a></strong> &mdash; DNS spoofing, cache poisoning, email spoofing.</li>
-      <li><strong><a href="./blog-security-malware.html">Malware / Backdoors</a></strong> &mdash; malicious code injected into sites: cryptojacking, SEO spam, hidden iframes, webshells.</li>
-    </ul>
-    <table>
-      <tr><th>Attack</th><th>OWASP 2021</th><th>Impact</th></tr>
-      <tr><td>SQL Injection</td><td>#3 (A03)</td><td>Full database access</td></tr>
-      <tr><td>XSS</td><td>#7 (A07)</td><td>Session/data theft</td></tr>
-      <tr><td>CSRF</td><td>Was #8 (2013)</td><td>Unauthorized actions</td></tr>
-      <tr><td>Broken Access</td><td>#1 (A01)</td><td>Access to restricted resources</td></tr>
-    </table>
-
-    <h2 id="sec3e">3. Consequences of being hacked</h2>
-    <p>The consequences of a successful attack can be devastating and far-reaching:</p>
-    <ul>
-      <li><strong>Data loss</strong> &mdash; users' personal data, financial information, and business documents can be stolen or permanently deleted.</li>
-      <li><strong>Reputation damage</strong> &mdash; user trust is hard to regain. Google may flag your site as unsafe, driving visitors away.</li>
-      <li><strong>Financial losses</strong> &mdash; recovery costs, legal consequences, revenue loss, and potential GDPR fines up to 4% of global annual revenue.</li>
-      <li><strong>SEO penalties</strong> &mdash; Google penalizes hacked sites by lowering their rankings, which can last for months.</li>
-      <li><strong>Legal liability</strong> &mdash; under GDPR regulations, your company is legally responsible for protecting user data.</li>
-    </ul>
-    <div class="callout callout-warn"><strong>Example:</strong> British Airways paid &pound;20M fine in 2018 after an XSS attack compromised 380,000 payment cards.</div>
-
-    <h2 id="sec4e">4. How to protect your website</h2>
-    <p>There are concrete steps you can take today to secure your site:</p>
-    <ul>
-      <li><strong><a href="./blog-security-ssl.html">SSL/TLS certificate</a></strong> &mdash; use HTTPS to encrypt all data in transit. Free certificates are available through Let's Encrypt.</li>
-      <li><strong><a href="./blog-security-headers.html">Security HTTP headers</a></strong> &mdash; implement CSP, HSTS, X-Frame-Options and other headers that protect against attacks.</li>
-      <li><strong>Strong passwords + 2FA</strong> &mdash; use long, unique passwords and enable two-factor authentication on all accounts.</li>
-      <li><strong>Regular updates</strong> &mdash; keep your CMS, plugins, and all dependencies up to date at all times.</li>
-      <li><strong>Backup strategy</strong> &mdash; make regular backups and store them in a separate, secure location.</li>
-      <li><strong><a href="./blog-security-api.html">API security</a></strong> &mdash; protect your API endpoints with authentication, rate limiting, and input validation.</li>
-      <li><strong><a href="./blog-security-ports.html">Close ports</a></strong> &mdash; scan your server for open ports and close any that are not strictly necessary.</li>
-    </ul>
-
-    <h2 id="sec5e">5. Our detailed guides</h2>
-    <p>Each aspect of web security is covered in a dedicated, in-depth guide:</p>
-    <div class="article-cards">
-      <a href="./blog-security-ssl.html" class="article-card">
-        <span class="card-tag">HTTPS</span>
-        <h3>SSL/TLS Certificates</h3>
-        <p>Complete HTTPS guide: certificate types, Let's Encrypt, HSTS, TLS 1.3 configuration.</p>
-      </a>
-      <a href="./blog-security-headers.html" class="article-card">
-        <span class="card-tag">Headers</span>
-        <h3>HTTP Security Headers</h3>
-        <p>7 essential headers: CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, COOP.</p>
-      </a>
-      <a href="./blog-security-xss.html" class="article-card">
-        <span class="card-tag">XSS</span>
-        <h3>Cross-Site Scripting</h3>
-        <p>3 XSS types, real-world attacks (Samy worm, BA), protection: CSP, HttpOnly, DOMPurify.</p>
-      </a>
-      <a href="./blog-security-sql.html" class="article-card">
-        <span class="card-tag">SQLi</span>
-        <h3>SQL Injection</h3>
-        <p>SQL injection types, prepared statements, ORM protection, WAF and testing with OWASP ZAP.</p>
-      </a>
-      <a href="./blog-security-csrf.html" class="article-card">
-        <span class="card-tag">CSRF</span>
-        <h3>CSRF Attacks</h3>
-        <p>How CSRF works, real examples (Gmail, Netflix), CSRF tokens and SameSite cookies.</p>
-      </a>
-      <a href="./blog-security-dns.html" class="article-card">
-        <span class="card-tag">DNS</span>
-        <h3>DNS Security</h3>
-        <p>SPF, DMARC, DNSSEC configuration, DNS attacks and email spoofing protection.</p>
-      </a>
-      <a href="./blog-security-ports.html" class="article-card">
-        <span class="card-tag">Ports</span>
-        <h3>Port Scanning</h3>
-        <p>Top 10 critical ports, Nmap scanning, firewall configuration and server protection.</p>
-      </a>
-      <a href="./blog-security-api.html" class="article-card">
-        <span class="card-tag">API</span>
-        <h3>API Security</h3>
-        <p>OWASP API Top 10, authentication, rate limiting, input validation and JWT security.</p>
-      </a>
-      <a href="./blog-security-malware.html" class="article-card">
-        <span class="card-tag">Malware</span>
-        <h3>Malware Detection</h3>
-        <p>Malware types, cryptojacking, SEO spam, backdoors, how to detect and clean an infected site.</p>
-      </a>
-      <a href="./blog-security-malware-recovery.html" class="article-card">
-        <span class="card-tag">Recovery</span>
-        <h3>Post-Hack Recovery</h3>
-        <p>Step-by-step guide: isolation, cleanup, blacklist removal, preventing reinfection.</p>
-      </a>
-      <a href="./blog-vibe-coding-security.html" class="article-card">
-        <span class="card-tag">Vibe Coding</span>
-        <h3>Security for Vibe Coding Projects</h3>
-        <p>AI-generated code risks, config examples for Next.js, Vercel and WordPress, a complete protection workflow.</p>
-      </a>
-      <a href="./blog-wordpress-security.html" class="article-card">
-        <span class="card-tag">WordPress</span>
-        <h3>WordPress Security Scan</h3>
-        <p>Why WordPress is attack target #1, common vulnerabilities, plugin risks, and how to scan your site.</p>
-      </a>
-      <a href="./blog-vercel-security.html" class="article-card">
-        <span class="card-tag">Vercel</span>
-        <h3>Vercel Security Settings</h3>
-        <p>Security headers, environment variables, preview deploy protection, and edge functions for Vercel projects.</p>
-      </a>
-      <a href="./blog-nextjs-security.html" class="article-card">
-        <span class="card-tag">Next.js</span>
-        <h3>Next.js Security Checklist</h3>
-        <p>API routes, middleware, CSP headers, environment variables, authentication and CORS configuration.</p>
-      </a>
-      <a href="./blog-ai-code-security.html" class="article-card">
-        <span class="card-tag">AI Code</span>
-        <h3>Is AI-Generated Code Secure?</h3>
-        <p>Real vulnerability examples from Cursor, Copilot, Claude Code, Bolt and Lovable, with a pre-deploy checklist.</p>
-      </a>
-      <a href="./blog-first-website-security.html" class="article-card">
-        <span class="card-tag">Beginners</span>
-        <h3>How to Secure Your First Website</h3>
-        <p>SSL setup, security headers, and password protection — step by step, no technical knowledge required.</p>
-      </a>
-    </div>
-
-    <h2 id="sec6e">6. What our scanner checks</h2>
-    <p>Our <a href="./index.html">Web Security Scanner</a> performs passive analysis with 240+ automated checks. For a deeper check for traces of malware and backdoors, try our <a href="./malware.html">Malware Scanner</a> — 18 passive checks with a bilingual damage report. And if you're curious how we compute the score, see the <a href="./blog-strictness-modes.html">4 scanning strictness modes</a> (Basic, Standard, Strict, Paranoid).</p>
-    <ul>
-      <li>SSL/TLS certificate and HTTPS configuration</li>
-      <li>7 key security HTTP headers</li>
-      <li>DNS security: SPF, DMARC, DNSSEC</li>
-      <li>11 sensitive files and directories</li>
-      <li>10 critical ports</li>
-      <li>8 vulnerability pattern checks</li>
-      <li>JavaScript and API security</li>
-      <li>CORS configuration and cookie security</li>
-    </ul>
-    <div class="callout"><strong>Free and anonymous:</strong> Scanning requires no registration and does not modify your site. It works like a regular browser visiting your page.</div>
-    <a href="./index.html" class="cta">Scan your site for free &rarr;</a>
+    <p>Besplatna osnovna provera obuhvata javno dostupna podešavanja kao što su HTTPS, bezbednosna zaglavlja i DNS. Rezultati su polazna tačka za održavanje, a ne potvrda da je sajt bezbedan.</p><div class="callout"><strong>Besplatno i anonimno:</strong> Skeniranje ne zahteva registraciju i ne modifikuje vas sajt. Radi kao obican browser koji posecuje vasu stranicu.</div>
+    <a href="/" class="cta">Skenirajte svoj sajt besplatno →</a>
   </div>
 
   </main>
 </div>
-<script src="./blog-common.js" defer></script>
+<script src="/blog-common.js" defer></script>
 </body>
 </html>
