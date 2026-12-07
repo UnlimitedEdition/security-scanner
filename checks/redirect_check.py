@@ -10,7 +10,7 @@ import requests
 from typing import List, Dict, Any
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from security_utils import safe_get, UnsafeTargetError
+from security_utils import safe_get
 
 TIMEOUT = 10
 
@@ -80,7 +80,7 @@ def run(domain: str, session: requests.Session) -> List[Dict[str, Any]]:
             "recommendation": "",
             "recommendation_en": "",
         })
-    except Exception as e:
+    except Exception:
         pass
 
     # --- www vs non-www consistency ---
@@ -91,9 +91,6 @@ def run(domain: str, session: requests.Session) -> List[Dict[str, Any]]:
         try:
             alt_resp = safe_get(session, f"https://{alt_domain}/", timeout=TIMEOUT)
             # Check if both work and redirect to same canonical
-            final = alt_resp.url
-            main_domain_in_final = domain.replace("www.", "") in final
-            alt_domain_clean = alt_domain.replace("www.", "")
 
             # If alt domain is accessible and doesn't redirect to main, could be duplicate content
             if alt_resp.status_code == 200 and alt_domain in alt_resp.url:
@@ -102,7 +99,7 @@ def run(domain: str, session: requests.Session) -> List[Dict[str, Any]]:
                     "category": "Redirects",
                     "severity": "LOW",
                     "passed": False,
-                    "title": f"www i non-www verzije su oba dostupna bez preusmeravanja",
+                    "title": "www i non-www verzije su oba dostupna bez preusmeravanja",
                     "title_en": "Both www and non-www versions accessible without redirect",
                     "description": f"I {domain} i {alt_domain} su dostupni. Ovo može uzrokovati dupliran sadržaj (SEO penalizacija) i zbunjuje bezbednosne alate.",
                     "description_en": f"Both {domain} and {alt_domain} are accessible. This can cause duplicate content (SEO penalty) and confuses security tools.",

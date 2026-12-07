@@ -1,7 +1,7 @@
 fastapi==0.136.3
 uvicorn==0.48.0
 requests==2.34.2
-dnspython==2.9.0
+dnspython==2.9.2
 pydantic==2.13.4
 beautifulsoup4==4.14.3
 certifi>=2026.5.20

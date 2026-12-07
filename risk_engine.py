@@ -5,7 +5,6 @@ Risk Engine
 Analyzes scan results and produces prioritized recommendations.
 Calculates risk score per finding and generates "Top 5 priorities".
 """
-from typing import List, Dict, Any
 
 SEVERITY_WEIGHT = {
     "CRITICAL": 10,
@@ -85,28 +84,28 @@ def calculate_risk_score(item):
 # not listed in FIX_DIFFICULTY above. Explicit and ordered — no more relying
 # on dict iteration order or fuzzy rsplit matches.
 CATEGORY_DEFAULT_DIFFICULTY = {
-    "hdr_":       "easy",
-    "cookies_":   "easy",
-    "cors_":      "easy",
-    "seo_":       "easy",
-    "file_":      "easy",
-    "admin_":     "easy",
-    "api_":       "easy",
-    "extras_":    "easy",
-    "perf_":      "easy",
-    "ssl_":       "medium",
-    "dns_":       "medium",
-    "redirect_":  "medium",
-    "vuln_":      "medium",
-    "gdpr_":      "medium",
-    "js_":        "medium",
-    "cms_":       "medium",
-    "ports_":     "medium",
-    "dep_":       "medium",
+    "hdr_": "easy",
+    "cookies_": "easy",
+    "cors_": "easy",
+    "seo_": "easy",
+    "file_": "easy",
+    "admin_": "easy",
+    "api_": "easy",
+    "extras_": "easy",
+    "perf_": "easy",
+    "ssl_": "medium",
+    "dns_": "medium",
+    "redirect_": "medium",
+    "vuln_": "medium",
+    "gdpr_": "medium",
+    "js_": "medium",
+    "cms_": "medium",
+    "ports_": "medium",
+    "dep_": "medium",
     "dependency_": "medium",
-    "whois_":     "hard",
+    "whois_": "hard",
     "subdomain_": "hard",
-    "ct_":        "hard",
+    "ct_": "hard",
 }
 
 
@@ -186,5 +185,3 @@ def get_top_priorities(results, count=5):
         })
 
     return priorities
-
-

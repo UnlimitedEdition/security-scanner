@@ -37,7 +37,7 @@ from checks import jwt_check
 from checks import wpscan_lite
 from checks import wellknown_check
 from checks.crawler import crawl
-from security_utils import safe_get, assert_safe_target, UnsafeTargetError
+from security_utils import safe_get, UnsafeTargetError
 import risk_engine
 
 # Hard upper bound on total scan wall-clock time. A malicious target could
@@ -749,7 +749,7 @@ def scan(
                     scan_truncated = True
                     errors.append(
                         f"Scan prekoracio vremenski limit od {SCAN_DEADLINE_SECONDS}s — "
-                        f"multi-page pass prekinut posle {i-1}/{total_extra} stranica."
+                        f"multi-page pass prekinut posle {i - 1}/{total_extra} stranica."
                     )
                 break
 
@@ -789,12 +789,12 @@ def scan(
             #                          users who already have a verified
             #                          full scan, so this is mostly defensive)
             page_level_checks = [
-                ("Headers",    "safe",     lambda: headers_check.run(page_headers)),
+                ("Headers", "safe", lambda: headers_check.run(page_headers)),
                 ("Disclosure", "redacted", lambda: disclosure_check.run(page_headers, page_body, mode=mode)),
-                ("Vuln",       "full",     lambda: vuln_check.run(page_url, page_body, page_headers, session)),
-                ("JS",         "redacted", lambda: js_check.run(page_url, page_body, session, mode=mode)),
-                ("JWT",        "redacted", lambda: jwt_check.run(page_body, page_headers, session, mode=mode)),
-                ("SEO",        "safe",     lambda: seo_check.run(page_url, page_body, page_headers, session)),
+                ("Vuln", "full", lambda: vuln_check.run(page_url, page_body, page_headers, session)),
+                ("JS", "redacted", lambda: js_check.run(page_url, page_body, session, mode=mode)),
+                ("JWT", "redacted", lambda: jwt_check.run(page_body, page_headers, session, mode=mode)),
+                ("SEO", "safe", lambda: seo_check.run(page_url, page_body, page_headers, session)),
             ]
             for check_name, check_kind, check_fn in page_level_checks:
                 if _deadline_exceeded():

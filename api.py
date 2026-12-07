@@ -37,9 +37,8 @@ from typing import Dict, Any, List, Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import JSONResponse, FileResponse, PlainTextResponse
-from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, HttpUrl, field_validator
+from fastapi.responses import FileResponse, PlainTextResponse
+from pydantic import BaseModel, field_validator
 import re
 
 import requests
@@ -1241,7 +1240,7 @@ def verify_request_endpoint(req: VerifyRequest, request: Request):
         )
 
     token = _secrets.token_hex(16)  # 32 hex chars = 128 bits
-    row = db.create_verification_token(
+    db.create_verification_token(
         token=token, domain=domain, method=req.method, ip=client_ip, ttl_seconds=3600,
     )
 
@@ -1355,8 +1354,8 @@ def verify_check_endpoint(req: VerifyCheckRequest, request: Request):
         db.log_audit_event(
             event="verify_success",
             ip=client_ip, ua=user_agent, domain=domain,
-        session_id=_client_session(request),
-        fingerprint_hash=_client_fingerprint(request),
+            session_id=_client_session(request),
+            fingerprint_hash=_client_fingerprint(request),
             details={"method": method, "reason": result.reason},
         )
         return {
@@ -1879,8 +1878,8 @@ def scan_request_verify_endpoint(
         db.log_audit_event(
             event="verify_success",
             ip=client_ip, ua=user_agent, domain=domain,
-        session_id=_client_session(request),
-        fingerprint_hash=_client_fingerprint(request),
+            session_id=_client_session(request),
+            fingerprint_hash=_client_fingerprint(request),
             details={
                 "request_id": request_id,
                 "method": req.method,
@@ -1957,8 +1956,8 @@ def scan_request_verify_endpoint(
         db.log_audit_event(
             event="verify_success",
             ip=client_ip, ua=user_agent, domain=domain,
-        session_id=_client_session(request),
-        fingerprint_hash=_client_fingerprint(request),
+            session_id=_client_session(request),
+            fingerprint_hash=_client_fingerprint(request),
             details={
                 "request_id": request_id,
                 "method": req.method,

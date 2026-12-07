@@ -8,7 +8,6 @@ Detects wildcard DNS to avoid false positives.
 import dns.resolver
 import random
 import string
-import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import List, Dict, Any
 

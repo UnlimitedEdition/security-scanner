@@ -131,6 +131,7 @@ def _analyze_sources(sources: List[str]) -> List[Dict[str, Any]]:
 
     return leaks
 
+
 # Pattern for detecting doc.write usage (used in security scanning context)
 _DOC_WRITE_RE = r'document\.write\s*\('
 
@@ -187,10 +188,10 @@ def _check_api_keys(inline_scripts, safe_mode: bool = False):
 
     if not all_script_text:
         results.append(_pass("js_api_keys",
-            "Nema inline skripti za proveru API kljuceva",
-            "No inline scripts to check for API keys",
-            "Nisu pronadjene inline skripte na stranici.",
-            "No inline scripts found on the page."))
+                             "Nema inline skripti za proveru API kljuceva",
+                             "No inline scripts to check for API keys",
+                             "Nisu pronadjene inline skripte na stranici.",
+                             "No inline scripts found on the page."))
         return results
 
     key_patterns = [
@@ -237,16 +238,16 @@ def _check_api_keys(inline_scripts, safe_mode: bool = False):
             else f"Patterns indicating exposed API keys detected in inline JavaScript code: {', '.join(found_keys)}. This is a critical security vulnerability."
         )
         f = _fail("js_api_keys", "CRITICAL", title_sr, title_en, desc_sr, desc_en,
-            "Odmah uklonite API kljuceve iz klijentskog koda. Koristite server-side proxy za API pozive.",
-            "Immediately remove API keys from client-side code. Use a server-side proxy for API calls.")
+                  "Odmah uklonite API kljuceve iz klijentskog koda. Koristite server-side proxy za API pozive.",
+                  "Immediately remove API keys from client-side code. Use a server-side proxy for API calls.")
         f["_redacted"] = safe_mode
         results.append(f)
     else:
         results.append(_pass("js_api_keys",
-            "Nisu pronadjeni API kljucevi u inline kodu",
-            "No API keys found in inline code",
-            "Inline skripte ne sadrze poznate obrasce API kljuceva.",
-            "Inline scripts do not contain known API key patterns."))
+                             "Nisu pronadjeni API kljucevi u inline kodu",
+                             "No API keys found in inline code",
+                             "Inline skripte ne sadrze poznate obrasce API kljuceva.",
+                             "Inline scripts do not contain known API key patterns."))
     return results
 
 
@@ -257,10 +258,10 @@ def _check_dangerous_functions(inline_scripts, safe_mode: bool = False):
 
     if not all_script_text:
         results.append(_pass("js_dangerous_funcs",
-            "Nema inline skripti za proveru opasnih funkcija",
-            "No inline scripts to check for dangerous functions",
-            "Nisu pronadjene inline skripte na stranici.",
-            "No inline scripts found on the page."))
+                             "Nema inline skripti za proveru opasnih funkcija",
+                             "No inline scripts to check for dangerous functions",
+                             "Nisu pronadjene inline skripte na stranici.",
+                             "No inline scripts found on the page."))
         return results
 
     dangerous_patterns = [
@@ -290,19 +291,19 @@ def _check_dangerous_functions(inline_scripts, safe_mode: bool = False):
             else f"Potentially dangerous patterns found: {', '.join(found_dangerous)}. These patterns can enable XSS attacks if used with user input."
         )
         f = _fail("js_dangerous_funcs", "MEDIUM",
-            "Detektovani opasni obrasci u JavaScript kodu",
-            "Dangerous function patterns detected in JavaScript code",
-            desc_sr, desc_en,
-            "Koristite bezbednije alternative: textContent umesto innerHTML, izbegavajte DOM write operacije i string argumente u tajmerima.",
-            "Use safer alternatives: textContent instead of innerHTML, avoid DOM write operations and string arguments in timers.")
+                  "Detektovani opasni obrasci u JavaScript kodu",
+                  "Dangerous function patterns detected in JavaScript code",
+                  desc_sr, desc_en,
+                  "Koristite bezbednije alternative: textContent umesto innerHTML, izbegavajte DOM write operacije i string argumente u tajmerima.",
+                  "Use safer alternatives: textContent instead of innerHTML, avoid DOM write operations and string arguments in timers.")
         f["_redacted"] = safe_mode
         results.append(f)
     else:
         results.append(_pass("js_dangerous_funcs",
-            "Nisu detektovani opasni obrasci u JavaScript kodu",
-            "No dangerous function patterns detected in JavaScript code",
-            "Inline skripte ne sadrze poznate opasne obrasce.",
-            "Inline scripts do not contain known dangerous patterns."))
+                             "Nisu detektovani opasni obrasci u JavaScript kodu",
+                             "No dangerous function patterns detected in JavaScript code",
+                             "Inline skripte ne sadrze poznate opasne obrasce.",
+                             "Inline scripts do not contain known dangerous patterns."))
     return results
 
 
@@ -318,20 +319,20 @@ def _check_inline_event_handlers(body, safe_mode: bool = False):
         # The count itself is harmless aggregate info — keep it visible
         # in both modes. There's no specific value to redact here.
         f = _fail("js_inline_handlers", "LOW",
-            f"Veliki broj inline event handlera sa javascript: ({count})",
-            f"High number of inline event handlers with javascript: ({count})",
-            f"Pronadjeno {count} inline event handlera (onclick, onerror, onload) koji koriste javascript: protokol. Ovo otezava primenu CSP politike.",
-            f"Found {count} inline event handlers (onclick, onerror, onload) using javascript: protocol. This makes CSP policy enforcement difficult.",
-            "Premestite JavaScript logiku u eksterne fajlove i koristite addEventListener umesto inline handlera.",
-            "Move JavaScript logic to external files and use addEventListener instead of inline handlers.")
+                  f"Veliki broj inline event handlera sa javascript: ({count})",
+                  f"High number of inline event handlers with javascript: ({count})",
+                  f"Pronadjeno {count} inline event handlera (onclick, onerror, onload) koji koriste javascript: protokol. Ovo otezava primenu CSP politike.",
+                  f"Found {count} inline event handlers (onclick, onerror, onload) using javascript: protocol. This makes CSP policy enforcement difficult.",
+                  "Premestite JavaScript logiku u eksterne fajlove i koristite addEventListener umesto inline handlera.",
+                  "Move JavaScript logic to external files and use addEventListener instead of inline handlers.")
         f["_redacted"] = safe_mode
         results.append(f)
     else:
         results.append(_pass("js_inline_handlers",
-            "Inline event handleri su u prihvatljivom opsegu",
-            "Inline event handlers are within acceptable range",
-            f"Pronadjeno {count} inline event handlera sa javascript: protokolom (prag: >5).",
-            f"Found {count} inline event handlers with javascript: protocol (threshold: >5)."))
+                             "Inline event handleri su u prihvatljivom opsegu",
+                             "Inline event handlers are within acceptable range",
+                             f"Pronadjeno {count} inline event handlera sa javascript: protokolom (prag: >5).",
+                             f"Found {count} inline event handlers with javascript: protocol (threshold: >5)."))
     return results
 
 
@@ -387,19 +388,19 @@ def _check_vulnerable_libraries(body, inline_scripts, safe_mode: bool = False):
             else f"Vulnerable versions found: {'; '.join(found_vulns)}. These versions have known security vulnerabilities (CVEs)."
         )
         f = _fail("js_vuln_libs", "HIGH",
-            "Detektovane biblioteke sa poznatim ranjivostima",
-            "Libraries with known vulnerabilities detected",
-            desc_sr, desc_en,
-            "Azurirajte sve JavaScript biblioteke na najnovije verzije.",
-            "Update all JavaScript libraries to the latest versions.")
+                  "Detektovane biblioteke sa poznatim ranjivostima",
+                  "Libraries with known vulnerabilities detected",
+                  desc_sr, desc_en,
+                  "Azurirajte sve JavaScript biblioteke na najnovije verzije.",
+                  "Update all JavaScript libraries to the latest versions.")
         f["_redacted"] = safe_mode
         results.append(f)
     else:
         results.append(_pass("js_vuln_libs",
-            "Nisu detektovane biblioteke sa poznatim ranjivostima",
-            "No libraries with known vulnerabilities detected",
-            "Nije pronadjena nijedna JavaScript biblioteka sa poznatim CVE ranjivostima.",
-            "No JavaScript libraries with known CVE vulnerabilities found."))
+                             "Nisu detektovane biblioteke sa poznatim ranjivostima",
+                             "No libraries with known vulnerabilities detected",
+                             "Nije pronadjena nijedna JavaScript biblioteka sa poznatim CVE ranjivostima.",
+                             "No JavaScript libraries with known CVE vulnerabilities found."))
     return results
 
 
@@ -410,10 +411,10 @@ def _check_exposed_api_endpoints(inline_scripts, safe_mode: bool = False):
 
     if not all_script_text:
         results.append(_pass("js_api_endpoints",
-            "Nema inline skripti za proveru API endpoint-a",
-            "No inline scripts to check for API endpoints",
-            "Nisu pronadjene inline skripte na stranici.",
-            "No inline scripts found on the page."))
+                             "Nema inline skripti za proveru API endpoint-a",
+                             "No inline scripts to check for API endpoints",
+                             "Nisu pronadjene inline skripte na stranici.",
+                             "No inline scripts found on the page."))
         return results
 
     api_patterns = [
@@ -445,19 +446,19 @@ def _check_exposed_api_endpoints(inline_scripts, safe_mode: bool = False):
             else f"API endpoints found in inline scripts: {', '.join(found_endpoints[:5])}. This information can help an attacker map the API."
         )
         f = _fail("js_api_endpoints", "LOW",
-            f"Izlozeni API endpoint-i u JavaScript kodu ({len(found_endpoints)})",
-            f"Exposed API endpoints in JavaScript code ({len(found_endpoints)})",
-            desc_sr, desc_en,
-            "Razmotrite koriscenje API gateway-a i osigurajte da svi endpoint-i zahtevaju autentifikaciju.",
-            "Consider using an API gateway and ensure all endpoints require authentication.")
+                  f"Izlozeni API endpoint-i u JavaScript kodu ({len(found_endpoints)})",
+                  f"Exposed API endpoints in JavaScript code ({len(found_endpoints)})",
+                  desc_sr, desc_en,
+                  "Razmotrite koriscenje API gateway-a i osigurajte da svi endpoint-i zahtevaju autentifikaciju.",
+                  "Consider using an API gateway and ensure all endpoints require authentication.")
         f["_redacted"] = safe_mode
         results.append(f)
     else:
         results.append(_pass("js_api_endpoints",
-            "Nisu pronadjeni izlozeni API endpoint-i",
-            "No exposed API endpoints found",
-            "Inline skripte ne sadrze vidljive API putanje.",
-            "Inline scripts do not contain visible API paths."))
+                             "Nisu pronadjeni izlozeni API endpoint-i",
+                             "No exposed API endpoints found",
+                             "Inline skripte ne sadrze vidljive API putanje.",
+                             "Inline scripts do not contain visible API paths."))
     return results
 
 
@@ -472,10 +473,10 @@ def _check_source_maps(base_url, body, session):
 
     if not script_srcs:
         results.append(_pass("js_source_maps",
-            "Nema eksternih skripti za proveru source mapova",
-            "No external scripts to check for source maps",
-            "Nisu pronadjene eksterne skripte na stranici.",
-            "No external scripts found on the page."))
+                             "Nema eksternih skripti za proveru source mapova",
+                             "No external scripts to check for source maps",
+                             "Nisu pronadjene eksterne skripte na stranici.",
+                             "No external scripts found on the page."))
         return results
 
     accessible_maps: List[str] = []
@@ -524,21 +525,21 @@ def _check_source_maps(base_url, body, session):
 
     if accessible_maps:
         results.append(_fail("js_source_maps", "MEDIUM",
-            f"Source map fajlovi su dostupni ({len(accessible_maps)})",
-            f"Source map files are accessible ({len(accessible_maps)})",
-            f"Pronadjeni dostupni .map fajlovi: {', '.join(accessible_maps[:3])}. Source mapovi otkrivaju izvorni kod aplikacije.",
-            f"Accessible .map files found: {', '.join(accessible_maps[:3])}. Source maps reveal the application source code.",
-            "Uklonite .map fajlove sa produkcijskog servera ili ogranicite pristup njima.",
-            "Remove .map files from the production server or restrict access to them."))
+                             f"Source map fajlovi su dostupni ({len(accessible_maps)})",
+                             f"Source map files are accessible ({len(accessible_maps)})",
+                             f"Pronadjeni dostupni .map fajlovi: {', '.join(accessible_maps[:3])}. Source mapovi otkrivaju izvorni kod aplikacije.",
+                             f"Accessible .map files found: {', '.join(accessible_maps[:3])}. Source maps reveal the application source code.",
+                             "Uklonite .map fajlove sa produkcijskog servera ili ogranicite pristup njima.",
+                             "Remove .map files from the production server or restrict access to them."))
 
     # Roadmap #10: deep leak findings per pattern class. Separate finding
     # from the base js_source_maps so the severity signal stays accurate
     # (a /root/ leak is HIGH, a /home/user/ leak is MEDIUM).
     if deep_leaks:
         rank = {"CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
-        top_sev = max(deep_leaks, key=lambda l: rank.get(l["severity"], 0))["severity"]
-        leaks_sr = "\n".join(f"• {l['label_sr']}: {l['example']}" for l in deep_leaks)
-        leaks_en = "\n".join(f"• {l['label_en']}: {l['example']}" for l in deep_leaks)
+        top_sev = max(deep_leaks, key=lambda leak: rank.get(leak["severity"], 0))["severity"]
+        leaks_sr = "\n".join(f"• {leak['label_sr']}: {leak['example']}" for leak in deep_leaks)
+        leaks_en = "\n".join(f"• {leak['label_en']}: {leak['example']}" for leak in deep_leaks)
         results.append({
             "id": "js_source_map_leaks",
             "category": "JavaScript Security",
@@ -572,10 +573,10 @@ def _check_source_maps(base_url, body, session):
 
     if not accessible_maps:
         results.append(_pass("js_source_maps",
-            "Source map fajlovi nisu javno dostupni",
-            "Source map files are not publicly accessible",
-            f"Provereno {checked} skripti — nijedan .map fajl nije javno dostupan.",
-            f"Checked {checked} scripts — no .map files are publicly accessible."))
+                             "Source map fajlovi nisu javno dostupni",
+                             "Source map files are not publicly accessible",
+                             f"Provereno {checked} skripti — nijedan .map fajl nije javno dostupan.",
+                             f"Checked {checked} scripts — no .map files are publicly accessible."))
     return results
 
 

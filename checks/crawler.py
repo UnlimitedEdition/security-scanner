@@ -8,9 +8,7 @@ Returns a list of unique same-domain URLs (max depth 2, max 20 URLs).
 import re
 import sys
 import os
-import requests
 from urllib.parse import urlparse, urljoin
-from typing import List, Set
 
 # Import from parent directory
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

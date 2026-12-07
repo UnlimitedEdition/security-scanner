@@ -13,7 +13,7 @@ import requests
 from typing import List, Dict, Any
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from security_utils import safe_get, UnsafeTargetError
+from security_utils import safe_get
 
 TIMEOUT = 7
 
@@ -133,35 +133,34 @@ def run(base_url: str, response_body: str, session: requests.Session) -> List[Di
             try:
                 pkg = json.loads(resp.text)
                 deps = list(pkg.get("dependencies", {}).keys())[:10]
-                dev_deps = list(pkg.get("devDependencies", {}).keys())[:5]
                 dep_list = ", ".join(deps) if deps else "none"
                 results.append(_fail("dep_package_json_exposed", "MEDIUM",
-                    f"package.json javno dostupan — otkriva {len(deps)} zavisnosti",
-                    f"package.json publicly accessible — reveals {len(deps)} dependencies",
-                    f"Fajl package.json je dostupan na /package.json i otkriva kompletnu listu zavisnosti: {dep_list}{'...' if len(deps) >= 10 else ''}. Napadac moze koristiti ove informacije za pronalazenje ranjivih biblioteka.",
-                    f"File package.json is accessible at /package.json and reveals the complete dependency list: {dep_list}{'...' if len(deps) >= 10 else ''}. An attacker can use this information to find vulnerable libraries.",
-                    "Blokirajte pristup package.json u web server konfiguraciji. U Nginx: location = /package.json { deny all; }",
-                    "Block access to package.json in web server configuration. In Nginx: location = /package.json { deny all; }"))
+                                     f"package.json javno dostupan — otkriva {len(deps)} zavisnosti",
+                                     f"package.json publicly accessible — reveals {len(deps)} dependencies",
+                                     f"Fajl package.json je dostupan na /package.json i otkriva kompletnu listu zavisnosti: {dep_list}{'...' if len(deps) >= 10 else ''}. Napadac moze koristiti ove informacije za pronalazenje ranjivih biblioteka.",
+                                     f"File package.json is accessible at /package.json and reveals the complete dependency list: {dep_list}{'...' if len(deps) >= 10 else ''}. An attacker can use this information to find vulnerable libraries.",
+                                     "Blokirajte pristup package.json u web server konfiguraciji. U Nginx: location = /package.json { deny all; }",
+                                     "Block access to package.json in web server configuration. In Nginx: location = /package.json { deny all; }"))
             except (json.JSONDecodeError, KeyError):
                 results.append(_fail("dep_package_json_exposed", "MEDIUM",
-                    "package.json javno dostupan",
-                    "package.json publicly accessible",
-                    "Fajl package.json je dostupan na /package.json i otkriva informacije o tehnoloskom steku.",
-                    "File package.json is accessible at /package.json and reveals technology stack information.",
-                    "Blokirajte pristup package.json u web server konfiguraciji.",
-                    "Block access to package.json in web server configuration."))
+                                     "package.json javno dostupan",
+                                     "package.json publicly accessible",
+                                     "Fajl package.json je dostupan na /package.json i otkriva informacije o tehnoloskom steku.",
+                                     "File package.json is accessible at /package.json and reveals technology stack information.",
+                                     "Blokirajte pristup package.json u web server konfiguraciji.",
+                                     "Block access to package.json in web server configuration."))
         else:
             results.append(_pass("dep_package_json_ok",
-                "package.json nije javno dostupan",
-                "package.json is not publicly accessible",
-                "Fajl package.json nije pronadjen na /package.json.",
-                "File package.json was not found at /package.json."))
+                                 "package.json nije javno dostupan",
+                                 "package.json is not publicly accessible",
+                                 "Fajl package.json nije pronadjen na /package.json.",
+                                 "File package.json was not found at /package.json."))
     except Exception:
         results.append(_pass("dep_package_json_ok",
-            "package.json nije javno dostupan",
-            "package.json is not publicly accessible",
-            "Fajl package.json nije dostupan.",
-            "File package.json is not accessible."))
+                             "package.json nije javno dostupan",
+                             "package.json is not publicly accessible",
+                             "Fajl package.json nije dostupan.",
+                             "File package.json is not accessible."))
 
     # ── 2. Outdated JS Libraries ──────────────────────────────────────
     detected = _detect_libraries(response_body)
@@ -188,25 +187,25 @@ def run(base_url: str, response_body: str, session: requests.Session) -> List[Di
         max_severity = max(outdated_found, key=lambda x: severity_order.get(x[2], 0))[2]
         lib_details = "; ".join([f"{name} v{ver} ({threshold})" for name, ver, _, threshold in outdated_found])
         results.append(_fail("dep_outdated_libs", max_severity,
-            f"Zastarele JS biblioteke: {len(outdated_found)} pronadjeno",
-            f"Outdated JS libraries: {len(outdated_found)} found",
-            f"Detektovane zastarele verzije biblioteka: {lib_details}. Stare verzije mogu sadrzati poznate bezbednosne ranjivosti.",
-            f"Detected outdated library versions: {lib_details}. Old versions may contain known security vulnerabilities.",
-            "Azurirajte sve JavaScript biblioteke na najnovije verzije. Koristite npm audit ili yarn audit za proveru ranjivosti.",
-            "Update all JavaScript libraries to the latest versions. Use npm audit or yarn audit to check for vulnerabilities."))
+                             f"Zastarele JS biblioteke: {len(outdated_found)} pronadjeno",
+                             f"Outdated JS libraries: {len(outdated_found)} found",
+                             f"Detektovane zastarele verzije biblioteka: {lib_details}. Stare verzije mogu sadrzati poznate bezbednosne ranjivosti.",
+                             f"Detected outdated library versions: {lib_details}. Old versions may contain known security vulnerabilities.",
+                             "Azurirajte sve JavaScript biblioteke na najnovije verzije. Koristite npm audit ili yarn audit za proveru ranjivosti.",
+                             "Update all JavaScript libraries to the latest versions. Use npm audit or yarn audit to check for vulnerabilities."))
     elif detected:
         libs = ", ".join([f"{k} v{v['version_str']}" for k, v in detected.items()])
         results.append(_pass("dep_libs_ok",
-            f"JS biblioteke su azurne: {libs}",
-            f"JS libraries are up to date: {libs}",
-            "Detektovane JavaScript biblioteke koriste aktuelne verzije.",
-            "Detected JavaScript libraries use current versions."))
+                             f"JS biblioteke su azurne: {libs}",
+                             f"JS libraries are up to date: {libs}",
+                             "Detektovane JavaScript biblioteke koriste aktuelne verzije.",
+                             "Detected JavaScript libraries use current versions."))
     else:
         results.append(_pass("dep_no_libs",
-            "Nisu detektovane JS biblioteke sa verzijama u URL-u",
-            "No JS libraries with versions in URL detected",
-            "Nijedna JavaScript biblioteka sa verzijom u src URL-u nije pronadjena.",
-            "No JavaScript libraries with version numbers in src URLs were found."))
+                             "Nisu detektovane JS biblioteke sa verzijama u URL-u",
+                             "No JS libraries with versions in URL detected",
+                             "Nijedna JavaScript biblioteka sa verzijom u src URL-u nije pronadjena.",
+                             "No JavaScript libraries with version numbers in src URLs were found."))
 
     # ── 3. CDN Without SRI ────────────────────────────────────────────
     if response_body:
@@ -230,24 +229,24 @@ def run(base_url: str, response_body: str, session: requests.Session) -> List[Di
         if cdn_without_sri:
             examples = ", ".join(cdn_without_sri[:3])
             results.append(_fail("dep_cdn_no_sri", "MEDIUM",
-                f"{len(cdn_without_sri)} CDN skripti bez SRI integriteta",
-                f"{len(cdn_without_sri)} CDN scripts without SRI integrity",
-                f"Pronadjeno je {len(cdn_without_sri)} skripti ucitanih sa CDN-a bez integrity atributa. Primeri: {examples}. Ako CDN bude kompromitovan, zlonamerni kod se automatski ucitava na vas sajt.",
-                f"Found {len(cdn_without_sri)} scripts loaded from CDN without integrity attribute. Examples: {examples}. If the CDN is compromised, malicious code is automatically loaded on your site.",
-                "Dodajte integrity atribut svakoj CDN skripti: <script src=\"...\" integrity=\"sha384-...\" crossorigin=\"anonymous\">. Koristite https://www.srihash.org/ za generisanje hash-a.",
-                "Add integrity attribute to every CDN script: <script src=\"...\" integrity=\"sha384-...\" crossorigin=\"anonymous\">. Use https://www.srihash.org/ to generate hashes."))
+                                 f"{len(cdn_without_sri)} CDN skripti bez SRI integriteta",
+                                 f"{len(cdn_without_sri)} CDN scripts without SRI integrity",
+                                 f"Pronadjeno je {len(cdn_without_sri)} skripti ucitanih sa CDN-a bez integrity atributa. Primeri: {examples}. Ako CDN bude kompromitovan, zlonamerni kod se automatski ucitava na vas sajt.",
+                                 f"Found {len(cdn_without_sri)} scripts loaded from CDN without integrity attribute. Examples: {examples}. If the CDN is compromised, malicious code is automatically loaded on your site.",
+                                 "Dodajte integrity atribut svakoj CDN skripti: <script src=\"...\" integrity=\"sha384-...\" crossorigin=\"anonymous\">. Koristite https://www.srihash.org/ za generisanje hash-a.",
+                                 "Add integrity attribute to every CDN script: <script src=\"...\" integrity=\"sha384-...\" crossorigin=\"anonymous\">. Use https://www.srihash.org/ to generate hashes."))
         else:
             results.append(_pass("dep_cdn_sri_ok",
-                "CDN skripte imaju SRI zastitu ili nisu pronadjene",
-                "CDN scripts have SRI protection or none found",
-                "Sve skripte ucitane sa CDN-a imaju integrity atribut ili nema eksternih CDN skripti.",
-                "All CDN-loaded scripts have integrity attribute or no external CDN scripts found."))
+                                 "CDN skripte imaju SRI zastitu ili nisu pronadjene",
+                                 "CDN scripts have SRI protection or none found",
+                                 "Sve skripte ucitane sa CDN-a imaju integrity atribut ili nema eksternih CDN skripti.",
+                                 "All CDN-loaded scripts have integrity attribute or no external CDN scripts found."))
     else:
         results.append(_pass("dep_cdn_no_body",
-            "Nema sadrzaja stranice za analizu CDN skripti",
-            "No page content to analyze CDN scripts",
-            "Telo odgovora je prazno, CDN skripte ne mogu biti analizirane.",
-            "Response body is empty, CDN scripts cannot be analyzed."))
+                             "Nema sadrzaja stranice za analizu CDN skripti",
+                             "No page content to analyze CDN scripts",
+                             "Telo odgovora je prazno, CDN skripte ne mogu biti analizirane.",
+                             "Response body is empty, CDN scripts cannot be analyzed."))
 
     # ── 4. Known CVE Versions ─────────────────────────────────────────
     cve_findings = []
@@ -273,23 +272,23 @@ def run(base_url: str, response_body: str, session: requests.Session) -> List[Di
         cve_details_en = cve_details_sr  # CVE IDs and descriptions are universal
         all_cves = ", ".join(set(cve for f in cve_findings for cve in f["cves"].split(", ")))
         results.append(_fail("dep_known_cves", "HIGH",
-            f"Poznate ranjivosti (CVE) u {len(cve_findings)} biblioteka",
-            f"Known vulnerabilities (CVE) in {len(cve_findings)} libraries",
-            f"Detektovane biblioteke sa poznatim bezbednosnim ranjivostima: {cve_details_sr}",
-            f"Detected libraries with known security vulnerabilities: {cve_details_en}",
-            f"Hitno azurirajte pogodene biblioteke. Ranjivosti: {all_cves}. Proverite https://nvd.nist.gov/ za detalje.",
-            f"Urgently update affected libraries. Vulnerabilities: {all_cves}. Check https://nvd.nist.gov/ for details."))
+                             f"Poznate ranjivosti (CVE) u {len(cve_findings)} biblioteka",
+                             f"Known vulnerabilities (CVE) in {len(cve_findings)} libraries",
+                             f"Detektovane biblioteke sa poznatim bezbednosnim ranjivostima: {cve_details_sr}",
+                             f"Detected libraries with known security vulnerabilities: {cve_details_en}",
+                             f"Hitno azurirajte pogodene biblioteke. Ranjivosti: {all_cves}. Proverite https://nvd.nist.gov/ za detalje.",
+                             f"Urgently update affected libraries. Vulnerabilities: {all_cves}. Check https://nvd.nist.gov/ for details."))
     elif detected:
         results.append(_pass("dep_cves_ok",
-            "Nema poznatih CVE ranjivosti u detektovanim bibliotekama",
-            "No known CVE vulnerabilities in detected libraries",
-            "Nijedna detektovana biblioteka nema poznate bezbednosne ranjivosti u nasoj bazi.",
-            "No detected library has known security vulnerabilities in our database."))
+                             "Nema poznatih CVE ranjivosti u detektovanim bibliotekama",
+                             "No known CVE vulnerabilities in detected libraries",
+                             "Nijedna detektovana biblioteka nema poznate bezbednosne ranjivosti u nasoj bazi.",
+                             "No detected library has known security vulnerabilities in our database."))
     else:
         results.append(_pass("dep_cves_no_libs",
-            "Nema detektovanih biblioteka za CVE proveru",
-            "No detected libraries for CVE check",
-            "Nisu pronadjene JavaScript biblioteke sa verzijama za proveru poznatih ranjivosti.",
-            "No JavaScript libraries with versions were found to check for known vulnerabilities."))
+                             "Nema detektovanih biblioteka za CVE proveru",
+                             "No detected libraries for CVE check",
+                             "Nisu pronadjene JavaScript biblioteke sa verzijama za proveru poznatih ranjivosti.",
+                             "No JavaScript libraries with versions were found to check for known vulnerabilities."))
 
     return results

@@ -35,9 +35,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pip-audit
+          pip install --upgrade pip "setuptools>=84.1.0"
+          pip install -r requirements.txt pip-audit "filelock>=4.3.0"
 
       - name: Run pip-audit
         run: |

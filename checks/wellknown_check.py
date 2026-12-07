@@ -40,7 +40,7 @@ import sys
 import os
 import concurrent.futures
 import requests
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from security_utils import safe_get, UnsafeTargetError
@@ -51,14 +51,14 @@ MAX_WORKERS = 5
 # (path, shape, description_key)
 # shape is "json" for JSON validation or "text" for plain fetch.
 _WELLKNOWN_PATHS = [
-    ("/.well-known/change-password",             "text",  "change_password"),
-    ("/.well-known/assetlinks.json",             "json",  "assetlinks"),
-    ("/.well-known/apple-app-site-association",  "json",  "apple_app_site"),
-    ("/.well-known/openid-configuration",        "json",  "openid"),
-    ("/.well-known/host-meta",                   "text",  "host_meta"),
-    ("/.well-known/webfinger",                   "text",  "webfinger"),
-    ("/.well-known/nodeinfo",                    "json",  "nodeinfo"),
-    ("/.well-known/openpgpkey/hu/policy",        "text",  "openpgpkey"),
+    ("/.well-known/change-password", "text", "change_password"),
+    ("/.well-known/assetlinks.json", "json", "assetlinks"),
+    ("/.well-known/apple-app-site-association", "json", "apple_app_site"),
+    ("/.well-known/openid-configuration", "json", "openid"),
+    ("/.well-known/host-meta", "text", "host_meta"),
+    ("/.well-known/webfinger", "text", "webfinger"),
+    ("/.well-known/nodeinfo", "json", "nodeinfo"),
+    ("/.well-known/openpgpkey/hu/policy", "text", "openpgpkey"),
 ]
 
 # Bilingual finding text per endpoint id.
