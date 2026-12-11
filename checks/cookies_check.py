@@ -9,7 +9,6 @@ from typing import List, Dict, Any
 
 def run(response_headers: dict, is_https: bool = True) -> List[Dict[str, Any]]:
     results = []
-    lower_headers = {k.lower(): v for k, v in response_headers.items()}
 
     # Collect all Set-Cookie headers
     cookies_raw = []

@@ -6,7 +6,7 @@ Checks: SPF, DMARC, DNSSEC
 These protect against email spoofing and DNS attacks.
 """
 import dns.resolver
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 
 
 # ── Roadmap #3: DMARC deep parser ──────────────────────────────────────────

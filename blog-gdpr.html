@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" data-page-locale="sr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GDPR Compliance Guide — Cookie Consent &amp; Privacy Policy / GDPR Uskladjenost — Kompletni vodic · ZZPL · Kolacici · Prava</title>
-  <meta name="description" content="Complete GDPR compliance guide: cookie consent, privacy policy, trackers, user rights, fines. 5 detailed tutorials + 7 automated compliance checks. · Kompletni GDPR vodic: cookie consent, privacy policy, trackeri, prava korisnika, kazne. 5 detaljnih vodica i 7 automatskih provera uskladjenosti.">
-  <meta name="keywords" content="GDPR, GDPR uskladjenost, GDPR Srbija, ZZPL, Zakon o zastiti podataka, kolacici, cookie consent, saglasnost za kolacice, politika privatnosti, privacy policy, trackeri, prava korisnika, GDPR kazne, kazne za GDPR, privatnost, zastita licnih podataka, licni podaci, GDPR compliance, GDPR guide, cookie banner, cookie policy, privacy policy guide, user rights, data subject rights, GDPR fines, personal data protection, data privacy, CCPA, ePrivacy, data protection regulation, GDPR EU, GDPR website">
+  <title>GDPR za vlasnike sajtova: privatnost i kolačići</title>
+  <meta name="description" content="Pregled tema koje vlasnici sajtova treba da razmotre: politika privatnosti, kolačići, alati za praćenje i zahtevi korisnika.">
+
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://security-skener.gradovi.rs/blog-gdpr">
-  <link rel="alternate" hreflang="sr" href="https://security-skener.gradovi.rs/blog-gdpr">
-  <link rel="alternate" hreflang="x-default" href="https://security-skener.gradovi.rs/blog-gdpr">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="GDPR Compliance Guide / GDPR Uskladjenost — Kompletni vodic">
-  <meta property="og:description" content="Cookie consent, privacy policy, trackers, user rights, fines. Everything about GDPR compliance. · Cookie consent, privacy policy, trackeri, prava korisnika, kazne. Sve o GDPR uskladjenosti.">
+
+
+  <link rel="alternate" hreflang="sr" href="https://security-skener.gradovi.rs/blog-gdpr"><link rel="alternate" hreflang="en" href="https://security-skener.gradovi.rs/en/blog-gdpr"><link rel="alternate" hreflang="x-default" href="https://security-skener.gradovi.rs/blog-gdpr"><meta property="og:type" content="article">
+  <meta property="og:title" content="GDPR za vlasnike sajtova: privatnost i kolačići">
+  <meta property="og:description" content="Pregled tema koje vlasnici sajtova treba da razmotre: politika privatnosti, kolačići, alati za praćenje i zahtevi korisnika.">
   <meta property="og:url" content="https://security-skener.gradovi.rs/blog-gdpr">
   <meta property="og:site_name" content="Web Security Scanner">
   <meta property="og:locale" content="sr_RS">
@@ -20,61 +20,63 @@
   <meta property="og:image" content="https://security-skener.gradovi.rs/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="GDPR Compliance Guide / GDPR Uskladjenost — Kompletni vodic — Web Security Scanner">
+  <meta property="og:image:alt" content="Web Security Scanner">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GDPR Compliance Guide / GDPR Uskladjenost — Kompletni vodic">
-  <meta name="twitter:description" content="Cookie consent, privacy, trackers, user rights, fines. · Cookie consent, privatnost, trackeri, prava, kazne.">
+  <meta name="twitter:title" content="GDPR za vlasnike sajtova: privatnost i kolačići">
+  <meta name="twitter:description" content="Pregled tema koje vlasnici sajtova treba da razmotre: politika privatnosti, kolačići, alati za praćenje i zahtevi korisnika.">
   <meta name="twitter:image" content="https://security-skener.gradovi.rs/og-image.png">
   <script type="application/ld+json">
-  {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-          {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://security-skener.gradovi.rs/"
-          },
-          {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "GDPR Uskladjenost — Kompletni vodic",
-              "item": "https://security-skener.gradovi.rs/blog-gdpr"
-          }
-      ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Početna",
+      "item": "https://security-skener.gradovi.rs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GDPR za vlasnike sajtova: privatnost i kolačići",
+      "item": "https://security-skener.gradovi.rs/blog-gdpr"
+    }
+  ]
+}
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "GDPR Uskladjenost — Kompletni vodic",
-    "author": {"@type": "Person", "name": "Toske", "url": "https://toske-programer.web.app"},
-    "publisher": {"@type": "Organization", "name": "Web Security Scanner", "logo": {"@type": "ImageObject", "url": "https://security-skener.gradovi.rs/logo.png"}},
-    "datePublished": "2026-04-08",
-    "dateModified": "2026-04-09",
-    "description": "Complete GDPR compliance guide: cookie consent, privacy policy, trackers, user rights, fines. · Kompletni GDPR vodic: cookie consent, privacy policy, trackeri, prava korisnika, kazne.",
-    "inLanguage": ["sr-RS", "en-US"],
-    "keywords": "GDPR, GDPR uskladjenost, ZZPL, kolacici, cookie consent, privatnost, prava korisnika, GDPR compliance, privacy policy, cookie banner, personal data",
-    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://security-skener.gradovi.rs/blog-gdpr"}
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GDPR za sajtove — kolačići, privatnost i prava",
+  "author": {
+    "@type": "Person",
+    "name": "Toske",
+    "url": "https://toske-programer.web.app"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Web Security Scanner",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://security-skener.gradovi.rs/logo.png"
+    }
+  },
+  "datePublished": "2026-04-08",
+  "dateModified": "2026-12-07",
+  "description": "Pregled tema koje vlasnici sajtova treba da razmotre: politika privatnosti, kolačići, alati za praćenje i zahtevi korisnika.",
+  "inLanguage": "sr",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://security-skener.gradovi.rs/blog-gdpr"
   }
+}
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type": "Question", "name": "Da li mi treba GDPR uskladjenost ako sam iz Srbije?", "acceptedAnswer": {"@type": "Answer", "text": "Da, ako imate posetioce iz EU. Takodje, srpski ZZPL u velikoj meri prati GDPR principe, pa je uskladjenost preporucena za sve sajtove koji prikupljaju licne podatke."}},
-      {"@type": "Question", "name": "Da li mi treba cookie banner?", "acceptedAnswer": {"@type": "Answer", "text": "Da, ako koristite bilo kakve kolacice osim strogo neophodnih. Morate traziti saglasnost pre postavljanja analitickih, marketinskih ili funkcionalnih kolacica."}},
-      {"@type": "Question", "name": "Kolika je najveca GDPR kazna?", "acceptedAnswer": {"@type": "Answer", "text": "Do 20 miliona EUR ili 4% globalnog godisnjeg prometa. Najveca do sada: Meta 1.2 milijarde EUR (2023) za transfer podataka u SAD."}},
-      {"@type": "Question", "name": "Da li je Google Analytics legalan u EU?", "acceptedAnswer": {"@type": "Answer", "text": "Situacija je komplikovana. Nekoliko EU zemalja je proglasilo GA nelegalnim. Google Consent Mode v2 i server-side processing su pokusaji resavanja, ali mnogi koriste alternative poput Plausible ili Matomo."}}
-    ]
-  }
-  </script>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./blog-common.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog-common.css">
   <style>
     .article-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
     .article-card { background: #12152a; border: 1px solid #252a4a; border-radius: 10px; padding: 1.2rem; transition: all 0.2s; text-decoration: none; display: block; }
@@ -87,29 +89,28 @@
 <body>
 <div class="blog-layout">
   <aside class="timeline-nav">
-    <div class="sr"><div class="timeline-title">Sadrzaj</div><ol id="timeline-sr"></ol></div>
-    <div class="en"><div class="timeline-title">Contents</div><ol id="timeline-en"></ol></div>
+    <div class="sr"><div class="timeline-title">Sadržaj</div><ol id="timeline-sr"></ol></div>
+
   </aside>
   <main class="blog-content">
 
-  <!-- SERBIAN -->
-  <div class="sr">
-    <h1>GDPR Uskladjenost &mdash; Kompletni vodic</h1>
+  <nav class="guide-language" aria-label="Jezik stranice"><a href="/blog-gdpr" lang="sr" hreflang="sr" aria-current="page">Srpski</a><a href="/en/blog-gdpr" lang="en" hreflang="en">English</a></nav><div class="sr">
+    <h1>GDPR za sajtove — kolačići, privatnost i prava</h1>
     <p class="subtitle">Sve o GDPR-u: kolacici, privatnost, trackeri, prava korisnika, kazne i 5 detaljnih vodicaa</p>
     <p class="direct-answer">GDPR je regulativa Evropske unije o zastiti licnih podataka na snazi od maja 2018 — vazi za svaki sajt koji prikuplja podatke posetilaca iz EU, bez obzira gde se sajt nalazi. Ovaj vodic pokriva cookie consent, privacy policy, trackere, prava korisnika i kazne kroz 5 detaljnih tutorijala i 7 automatskih provera uskladjenosti.</p>
 
     <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num">&euro;4B+</div><div class="stat-label">Ukupno GDPR kazni od 2018.</div></div>
+      <div class="stat-card"><div class="stat-num">€4B+</div><div class="stat-label">Ukupno GDPR kazni od 2018.</div></div>
       <div class="stat-card"><div class="stat-num">60%</div><div class="stat-label">EU sajtova bez validnog consent-a</div></div>
       <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Detaljnih vodicaa</div></div>
       <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">GDPR provera u skeneru</div></div>
     </div>
 
-    <h2 id="gdpr1">1. Sta je GDPR i koga se tice?</h2>
+    <span id="gdpr1e" aria-hidden="true"></span><h2 id="gdpr1">1. Sta je GDPR i koga se tice?</h2>
     <p>GDPR (General Data Protection Regulation) je regulativa Evropske unije o zastiti licnih podataka, na snazi od maja 2018. godine. Ovo nije samo EU zakon — tice se svakog sajta koji prikuplja podatke od posetilaca iz EU, bez obzira gde se sajt nalazi.</p>
     <p>Za Srbiju je ovo posebno relevantno jer Zakon o zastiti podataka o licnosti (ZZPL), usvojen 2018. godine, u velikoj meri prati principe GDPR-a. Ako imate posetioce iz EU ili planirate poslovanje na evropskom trzistu, GDPR uskladjenost je obavezna.</p>
 
-    <h2 id="gdpr2">2. Kljucni zahtevi GDPR-a</h2>
+    <span id="gdpr2e" aria-hidden="true"></span><h2 id="gdpr2">2. Kljucni zahtevi GDPR-a</h2>
     <p>GDPR postavlja jasna pravila za obradu licnih podataka:</p>
     <ul>
       <li><strong>Saglasnost (Consent)</strong> — morate dobiti jasnu, informisanu i slobodnu saglasnost korisnika pre prikupljanja njihovih podataka. Unapred cekirani checkbox-ovi nisu validna saglasnost.</li>
@@ -120,7 +121,7 @@
       <li><strong>Obavestavnje o krsenju</strong> — u slucaju curenja podataka, morate obavestiti nadlezni organ u roku od 72 sata, a pogodnjene korisnike bez nepotrebnog odlaganja.</li>
     </ul>
 
-    <h2 id="gdpr3">3. Kolacici i trackeri</h2>
+    <span id="gdpr3e" aria-hidden="true"></span><h2 id="gdpr3">3. Kolacici i trackeri</h2>
     <p>Kolacici su jedna od najcescih oblasti neuskladjenosti sa GDPR-om. Evo sta morate znati:</p>
     <ul>
       <li><strong>Cookie banner je obavezan</strong> — ako koristite bilo kakve kolacice osim strogo neophodnih (za funkcionalnost sajta), morate traziti saglasnost pre njihovog postavljanja.</li>
@@ -131,7 +132,7 @@
 
     <div class="callout callout-warn"><strong>Paznja:</strong> Cak i besplatan sajt koji koristi Google Analytics + AdSense mora imati cookie banner i privacy policy po GDPR-u.</div>
 
-    <h2 id="gdpr4">4. Kazne za nepostovanje</h2>
+    <span id="gdpr4e" aria-hidden="true"></span><h2 id="gdpr4">4. Kazne za nepostovanje</h2>
     <p>GDPR predvidja ozbiljne kazne za nepostovanje:</p>
     <ul>
       <li><strong>Do 20 miliona evra</strong> ili 4% globalnog godisnjeg prometa (sta god je vece) za najozbiljnije prekrsaje poput obrade podataka bez saglasnosti ili krsenja prava korisnika.</li>
@@ -140,40 +141,40 @@
     </ul>
     <p>Kazne se primenjuju proporcionalno, tako da mali sajtovi nece dobiti milionske kazne, ali regulatorni organi sve cesce kontrolisu i manje kompanije.</p>
 
-    <div class="callout callout-danger"><strong>Najveca kazna ikada:</strong> Meta &mdash; &euro;1.2 milijarde (2023) za transfer korisnickih podataka iz EU u SAD bez adekvatne zastite.</div>
+    <div class="callout callout-danger"><strong>Najveca kazna ikada:</strong> Meta — €1.2 milijarde (2023) za transfer korisnickih podataka iz EU u SAD bez adekvatne zastite.</div>
 
-    <h2 id="gdpr5">5. Nasi detaljni GDPR vodici</h2>
+    <span id="gdpr5e" aria-hidden="true"></span><h2 id="gdpr5">5. Nasi detaljni GDPR vodici</h2>
     <p>Svaki aspekt GDPR uskladjenosti obradjujemo u posebnom vodicu:</p>
     <div class="article-cards">
-      <a href="./blog-gdpr-cookies.html" class="article-card">
+      <a href="/blog-gdpr-cookies" class="article-card">
         <span class="card-tag">Kolacici</span>
         <h3>Cookie Consent</h3>
         <p>GDPR zahtevi za kolacice, cookie banner implementacija, CookieConsent, Google Consent Mode.</p>
       </a>
-      <a href="./blog-gdpr-policy.html" class="article-card">
+      <a href="/blog-gdpr-policy" class="article-card">
         <span class="card-tag">Privatnost</span>
         <h3>Privacy Policy</h3>
         <p>Kako napisati politiku privatnosti: obavezne informacije, GDPR clan 13-14, template i generatori.</p>
       </a>
-      <a href="./blog-gdpr-trackers.html" class="article-card">
+      <a href="/blog-gdpr-trackers" class="article-card">
         <span class="card-tag">Trackeri</span>
         <h3>Third-Party Trackeri</h3>
         <p>Google Analytics, Facebook Pixel i GDPR. Schrems II, GDPR-compliant alternative, Consent Mode v2.</p>
       </a>
-      <a href="./blog-gdpr-rights.html" class="article-card">
+      <a href="/blog-gdpr-rights" class="article-card">
         <span class="card-tag">Prava</span>
         <h3>Prava korisnika</h3>
         <p>8 prava po GDPR-u: pristup, brisanje, prenosivost, prigovor. Rokovi i tehnicka implementacija.</p>
       </a>
-      <a href="./blog-gdpr-fines.html" class="article-card">
+      <a href="/blog-gdpr-fines" class="article-card">
         <span class="card-tag">Kazne</span>
         <h3>GDPR Kazne</h3>
         <p>Top 10 najvecih kazni, struktura penala, kako ih izbeci. Srpski ZZPL i Poverenik.</p>
       </a>
     </div>
 
-    <h2 id="gdpr6">6. Sta nas skener proverava</h2>
-    <p>Nas <a href="./index.html">Web Security Scanner</a> proverava 7 GDPR aspekata:</p>
+    <span id="gdpr6e" aria-hidden="true"></span><h2 id="gdpr6">6. Sta nas skener proverava</h2>
+    <p>Nas <a href="/">Web Security Scanner</a> proverava 7 GDPR aspekata:</p>
     <ul>
       <li>Privacy policy stranica</li>
       <li>Cookie consent mehanizam</li>
@@ -183,91 +184,11 @@
       <li>Third-party trackeri i analitika</li>
       <li>Forme i prikupljanje podataka</li>
     </ul>
-    <a href="./index.html" class="cta">Proverite GDPR uskladjenost sajta &rarr;</a>
-  </div>
-
-  <!-- ENGLISH -->
-  <div class="en">
-    <h1>GDPR Compliance &mdash; Complete Guide</h1>
-    <p class="subtitle">Everything about GDPR: cookies, privacy, trackers, user rights, fines and 5 detailed guides</p>
-    <p class="direct-answer">GDPR is the European Union's regulation on personal data protection, in effect since May 2018 — it applies to every website that collects data from EU visitors, regardless of where the site itself is located. This guide covers cookie consent, privacy policy, trackers, user rights, and fines across 5 detailed tutorials and 7 automated compliance checks.</p>
-
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num">&euro;4B+</div><div class="stat-label">Total GDPR fines since 2018</div></div>
-      <div class="stat-card"><div class="stat-num">60%</div><div class="stat-label">EU sites without valid consent</div></div>
-      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Detailed guides</div></div>
-      <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">GDPR checks in scanner</div></div>
-    </div>
-
-    <h2 id="gdpr1e">1. What is GDPR and who does it affect?</h2>
-    <p>GDPR (General Data Protection Regulation) is the European Union's regulation on personal data protection, in effect since May 2018. This is not just an EU law — it applies to every website that collects data from EU visitors, regardless of where the site is located.</p>
-    <p>For Serbia, this is particularly relevant as the Law on Personal Data Protection (ZZPL), adopted in 2018, largely follows GDPR principles. If you have visitors from the EU or plan to do business in the European market, GDPR compliance is mandatory.</p>
-
-    <h2 id="gdpr2e">2. Key GDPR requirements</h2>
-    <p>GDPR establishes clear rules for processing personal data:</p>
-    <ul>
-      <li><strong>Consent</strong> — you must obtain clear, informed, and freely given consent from users before collecting their data. Pre-checked checkboxes are not valid consent.</li>
-      <li><strong>Privacy policy</strong> — every website must have a clear and understandable privacy policy explaining what data you collect, why, how you use it, and how long you store it.</li>
-      <li><strong>Right of access</strong> — users have the right to request a copy of all data you hold about them, within a reasonable timeframe (usually 30 days).</li>
-      <li><strong>Right to erasure</strong> — known as the "right to be forgotten." Users can request deletion of all their data, and you are obligated to do so unless there is a legal reason to retain it.</li>
-      <li><strong>Data minimization</strong> — collect only data that is truly necessary for providing the service. Do not request more information than you need.</li>
-      <li><strong>Breach notification</strong> — in case of a data breach, you must notify the supervisory authority within 72 hours and affected users without undue delay.</li>
-    </ul>
-
-    <h2 id="gdpr3e">3. Cookies and trackers</h2>
-    <p>Cookies are one of the most common areas of GDPR non-compliance. Here is what you need to know:</p>
-    <ul>
-      <li><strong>Cookie banner is mandatory</strong> — if you use any cookies beyond strictly necessary ones (for site functionality), you must request consent before setting them.</li>
-      <li><strong>Reject option</strong> — users must be able to reject cookies as easily as they accept them. The "Reject all" button must be as visible as "Accept all."</li>
-      <li><strong>Cookie types</strong> — distinguish between necessary (session, cart), analytical (Google Analytics), marketing (Facebook Pixel, AdSense), and functional (language preferences) cookies.</li>
-      <li><strong>Google Analytics and GDPR</strong> — using Google Analytics requires user consent in the EU. Consider alternatives like Plausible or Umami that are designed with privacy in mind.</li>
-    </ul>
-
-    <h2 id="gdpr4e">4. Penalties for non-compliance</h2>
-    <p>GDPR provides for serious penalties for non-compliance:</p>
-    <ul>
-      <li><strong>Up to 20 million euros</strong> or 4% of global annual turnover (whichever is greater) for the most serious violations such as processing data without consent or violating user rights.</li>
-      <li><strong>Up to 10 million euros</strong> or 2% of turnover for lesser violations such as lack of processing records or failure to report breaches.</li>
-      <li><strong>Real-world examples</strong> — Amazon was fined 746 million euros, Meta 1.2 billion euros, and even smaller companies receive fines of tens of thousands of euros for missing cookie banners or inadequate privacy policies.</li>
-    </ul>
-    <p>Penalties are applied proportionally, so small websites will not receive million-euro fines, but regulatory bodies are increasingly auditing smaller companies as well.</p>
-
-    <h2 id="gdpr5e">5. Our detailed GDPR guides</h2>
-    <div class="article-cards">
-      <a href="./blog-gdpr-cookies.html" class="article-card">
-        <span class="card-tag">Cookies</span><h3>Cookie Consent</h3>
-        <p>GDPR cookie requirements, banner implementation, CookieConsent, Google Consent Mode.</p>
-      </a>
-      <a href="./blog-gdpr-policy.html" class="article-card">
-        <span class="card-tag">Privacy</span><h3>Privacy Policy</h3>
-        <p>How to write a privacy policy: required info, GDPR Articles 13-14, templates.</p>
-      </a>
-      <a href="./blog-gdpr-trackers.html" class="article-card">
-        <span class="card-tag">Trackers</span><h3>Third-Party Trackers</h3>
-        <p>Google Analytics, Facebook Pixel and GDPR. Schrems II, compliant alternatives.</p>
-      </a>
-      <a href="./blog-gdpr-rights.html" class="article-card">
-        <span class="card-tag">Rights</span><h3>User Rights</h3>
-        <p>8 GDPR rights: access, erasure, portability, objection. Deadlines and implementation.</p>
-      </a>
-      <a href="./blog-gdpr-fines.html" class="article-card">
-        <span class="card-tag">Fines</span><h3>GDPR Fines</h3>
-        <p>Top 10 largest fines, penalty structure, how to avoid them.</p>
-      </a>
-    </div>
-
-    <h2 id="gdpr6e">6. What our scanner checks</h2>
-    <p>Our <a href="./index.html">Web Security Scanner</a> checks 7 GDPR aspects:</p>
-    <ul>
-      <li>Privacy policy, cookie consent, pre-consent cookies</li>
-      <li>HTTPS encryption, security headers</li>
-      <li>Third-party trackers, data collection forms</li>
-    </ul>
-    <a href="./index.html" class="cta">Check your site's GDPR compliance &rarr;</a>
+    <a href="/" class="cta">Proverite GDPR uskladjenost sajta →</a>
   </div>
 
   </main>
 </div>
-<script src="./blog-common.js" defer></script>
+<script src="/blog-common.js" defer></script>
 </body>
 </html>

@@ -5,7 +5,6 @@ Email Security Check
 Checks MX records, email authentication, and mail server security.
 """
 import dns.resolver
-import ssl
 import socket
 from typing import List, Dict, Any
 
@@ -23,10 +22,10 @@ def run(domain: str) -> List[Dict[str, Any]]:
     for suffix in platform_suffixes:
         if domain.endswith(suffix):
             results.append(_pass("email_platform",
-                "Email — platform domen",
-                "Email — platform domain",
-                "Platform domeni obicno ne koriste email.",
-                "Platform domains typically don't use email."))
+                                 "Email — platform domen",
+                                 "Email — platform domain",
+                                 "Platform domeni obicno ne koriste email.",
+                                 "Platform domains typically don't use email."))
             return results
 
     # Check MX records
@@ -44,10 +43,10 @@ def run(domain: str) -> List[Dict[str, Any]]:
         # rather than a failure — SPF/DMARC checks downstream will treat this
         # signal as "domain does not send mail" and skip their own findings.
         results.append(_pass("email_no_mx",
-            "Domen nema MX zapise (ne prima email)",
-            "Domain has no MX records (does not receive email)",
-            "Ovo je normalno za sajtove koji ne koriste email na svom domenu (npr. statik sajtovi, landing strane). Ako planirate da primate email na ovom domenu, dodajte MX zapise.",
-            "This is normal for sites that don't use email on their domain (e.g. static sites, landing pages). If you plan to receive email on this domain, add MX records."))
+                             "Domen nema MX zapise (ne prima email)",
+                             "Domain has no MX records (does not receive email)",
+                             "Ovo je normalno za sajtove koji ne koriste email na svom domenu (npr. statik sajtovi, landing strane). Ako planirate da primate email na ovom domenu, dodajte MX zapise.",
+                             "This is normal for sites that don't use email on their domain (e.g. static sites, landing pages). If you plan to receive email on this domain, add MX records."))
         return results
     except dns.exception.Timeout:
         return results
@@ -57,10 +56,10 @@ def run(domain: str) -> List[Dict[str, Any]]:
     if mx_records:
         mx_list = ", ".join([f"{mx['server']} (pri:{mx['priority']})" for mx in mx_records[:5]])
         results.append(_pass("email_mx_ok",
-            f"MX zapisi pronadjeni ({len(mx_records)} servera)",
-            f"MX records found ({len(mx_records)} servers)",
-            f"Mail serveri: {mx_list}",
-            f"Mail servers: {mx_list}"))
+                             f"MX zapisi pronadjeni ({len(mx_records)} servera)",
+                             f"MX records found ({len(mx_records)} servers)",
+                             f"Mail serveri: {mx_list}",
+                             f"Mail servers: {mx_list}"))
 
         # Detect email provider
         primary_mx = mx_records[0]["server"].lower()
@@ -82,51 +81,49 @@ def run(domain: str) -> List[Dict[str, Any]]:
 
         if provider != "Unknown":
             results.append(_pass("email_provider",
-                f"Email provajder: {provider}",
-                f"Email provider: {provider}",
-                f"Primarni MX server ({primary_mx}) pripada servisu {provider}.",
-                f"Primary MX server ({primary_mx}) belongs to {provider}."))
+                                 f"Email provajder: {provider}",
+                                 f"Email provider: {provider}",
+                                 f"Primarni MX server ({primary_mx}) pripada servisu {provider}.",
+                                 f"Primary MX server ({primary_mx}) belongs to {provider}."))
 
         # Check if primary MX supports STARTTLS
         try:
             mx_host = mx_records[0]["server"]
             sock = socket.create_connection((mx_host, 25), timeout=TIMEOUT)
-            banner = sock.recv(1024).decode("utf-8", errors="ignore")
+            sock.recv(1024).decode("utf-8", errors="ignore")
             sock.sendall(b"EHLO scanner.test\r\n")
             ehlo_resp = sock.recv(4096).decode("utf-8", errors="ignore")
             sock.close()
 
             if "STARTTLS" in ehlo_resp.upper():
                 results.append(_pass("email_starttls",
-                    "Mail server podrzava STARTTLS enkripciju",
-                    "Mail server supports STARTTLS encryption",
-                    f"{mx_host} podrzava STARTTLS — email se moze slati enkriptovano.",
-                    f"{mx_host} supports STARTTLS — email can be sent encrypted."))
+                                     "Mail server podrzava STARTTLS enkripciju",
+                                     "Mail server supports STARTTLS encryption",
+                                     f"{mx_host} podrzava STARTTLS — email se moze slati enkriptovano.",
+                                     f"{mx_host} supports STARTTLS — email can be sent encrypted."))
             else:
                 results.append(_fail("email_no_starttls", "MEDIUM",
-                    "Mail server ne podrzava STARTTLS",
-                    "Mail server does not support STARTTLS",
-                    f"{mx_host} ne podrzava STARTTLS. Email se salje necifrovano.",
-                    f"{mx_host} does not support STARTTLS. Email is sent unencrypted.",
-                    "Omogucite STARTTLS na mail serveru za enkriptovanu komunikaciju.",
-                    "Enable STARTTLS on the mail server for encrypted communication."))
+                                     "Mail server ne podrzava STARTTLS",
+                                     "Mail server does not support STARTTLS",
+                                     f"{mx_host} ne podrzava STARTTLS. Email se salje necifrovano.",
+                                     f"{mx_host} does not support STARTTLS. Email is sent unencrypted.",
+                                     "Omogucite STARTTLS na mail serveru za enkriptovanu komunikaciju.",
+                                     "Enable STARTTLS on the mail server for encrypted communication."))
         except Exception:
             pass
 
     # Check BIMI record (Brand Indicators for Message Identification)
-    bimi_found = False
     try:
         bimi_domain = f"default._bimi.{domain}"
         answers = dns.resolver.resolve(bimi_domain, "TXT", lifetime=TIMEOUT)
         for rdata in answers:
             txt = str(rdata).strip('"')
             if "v=BIMI1" in txt:
-                bimi_found = True
                 results.append(_pass("email_bimi",
-                    "BIMI record pronadjen — brend logo u email klijentima",
-                    "BIMI record found — brand logo in email clients",
-                    "BIMI omogucava prikaz vaseg loga pored emailova u podrzanim klijentima (Gmail, Apple Mail).",
-                    "BIMI enables display of your logo next to emails in supported clients (Gmail, Apple Mail)."))
+                                     "BIMI record pronadjen — brend logo u email klijentima",
+                                     "BIMI record found — brand logo in email clients",
+                                     "BIMI omogucava prikaz vaseg loga pored emailova u podrzanim klijentima (Gmail, Apple Mail).",
+                                     "BIMI enables display of your logo next to emails in supported clients (Gmail, Apple Mail)."))
                 break
     except Exception:
         pass
@@ -171,18 +168,18 @@ def run(domain: str) -> List[Dict[str, Any]]:
 
     if mta_sts_policy_ok:
         results.append(_pass("email_mta_sts",
-            "MTA-STS konfigurisan (DNS + policy fajl) — zastita od downgrade napada",
-            "MTA-STS configured (DNS + policy file) — protection against downgrade attacks",
-            "MTA-STS sprecava napadaca da presretne email komunikaciju uklanjanjem STARTTLS-a. DNS record i policy fajl su oba pravilno postavljeni.",
-            "MTA-STS prevents attackers from intercepting email by stripping STARTTLS. Both the DNS record and the policy file are correctly configured."))
+                             "MTA-STS konfigurisan (DNS + policy fajl) — zastita od downgrade napada",
+                             "MTA-STS configured (DNS + policy file) — protection against downgrade attacks",
+                             "MTA-STS sprecava napadaca da presretne email komunikaciju uklanjanjem STARTTLS-a. DNS record i policy fajl su oba pravilno postavljeni.",
+                             "MTA-STS prevents attackers from intercepting email by stripping STARTTLS. Both the DNS record and the policy file are correctly configured."))
     elif mta_sts_dns_found and not mta_sts_policy_ok:
         results.append(_fail("email_mta_sts_policy_missing", "MEDIUM",
-            "MTA-STS DNS postoji ali policy fajl nije dostupan",
-            "MTA-STS DNS exists but policy file is unreachable",
-            f"DNS record _mta-sts.{domain} postoji, ali policy fajl na https://mta-sts.{domain}/.well-known/mta-sts.txt se ne može preuzeti (ili ne sadrži validne 'version: STSv1' i 'mode:' polja). MTA-STS radi samo kad su oba prisutna.",
-            f"DNS record _mta-sts.{domain} exists, but the policy file at https://mta-sts.{domain}/.well-known/mta-sts.txt cannot be fetched (or lacks valid 'version: STSv1' and 'mode:' fields). MTA-STS only works when both are present.",
-            "Postavite policy fajl na https://mta-sts.<domain>/.well-known/mta-sts.txt sa sadržajem: 'version: STSv1\\nmode: enforce\\nmx: mail.example.com\\nmax_age: 604800'",
-            "Place a policy file at https://mta-sts.<domain>/.well-known/mta-sts.txt with content: 'version: STSv1\\nmode: enforce\\nmx: mail.example.com\\nmax_age: 604800'"))
+                             "MTA-STS DNS postoji ali policy fajl nije dostupan",
+                             "MTA-STS DNS exists but policy file is unreachable",
+                             f"DNS record _mta-sts.{domain} postoji, ali policy fajl na https://mta-sts.{domain}/.well-known/mta-sts.txt se ne može preuzeti (ili ne sadrži validne 'version: STSv1' i 'mode:' polja). MTA-STS radi samo kad su oba prisutna.",
+                             f"DNS record _mta-sts.{domain} exists, but the policy file at https://mta-sts.{domain}/.well-known/mta-sts.txt cannot be fetched (or lacks valid 'version: STSv1' and 'mode:' fields). MTA-STS only works when both are present.",
+                             "Postavite policy fajl na https://mta-sts.<domain>/.well-known/mta-sts.txt sa sadržajem: 'version: STSv1\\nmode: enforce\\nmx: mail.example.com\\nmax_age: 604800'",
+                             "Place a policy file at https://mta-sts.<domain>/.well-known/mta-sts.txt with content: 'version: STSv1\\nmode: enforce\\nmx: mail.example.com\\nmax_age: 604800'"))
 
     # TLS-RPT (SMTP TLS Reporting) — Roadmap #4
     # TXT record at _smtp._tls.<domain> that specifies where SMTP TLS
@@ -190,17 +187,15 @@ def run(domain: str) -> List[Dict[str, Any]]:
     # into whether STARTTLS negotiations are actually succeeding.
     try:
         tlsrpt_domain = f"_smtp._tls.{domain}"
-        tlsrpt_found = False
         answers = dns.resolver.resolve(tlsrpt_domain, "TXT", lifetime=TIMEOUT)
         for rdata in answers:
             txt = str(rdata).strip('"')
             if "v=TLSRPTv1" in txt:
-                tlsrpt_found = True
                 results.append(_pass("email_tls_rpt",
-                    "TLS-RPT konfigurisan — izvestaji o neuspehu STARTTLS-a",
-                    "TLS-RPT configured — STARTTLS failure reporting",
-                    "TLS-RPT daje vlasniku domena uvid u to koje su TLS konekcije ka vasem mail serveru propale i zasto (downgrade napad, istekao sertifikat, loš cipher).",
-                    "TLS-RPT gives the domain owner visibility into failed TLS connections to your mail server and why (downgrade attack, expired cert, bad cipher)."))
+                                     "TLS-RPT konfigurisan — izvestaji o neuspehu STARTTLS-a",
+                                     "TLS-RPT configured — STARTTLS failure reporting",
+                                     "TLS-RPT daje vlasniku domena uvid u to koje su TLS konekcije ka vasem mail serveru propale i zasto (downgrade napad, istekao sertifikat, loš cipher).",
+                                     "TLS-RPT gives the domain owner visibility into failed TLS connections to your mail server and why (downgrade attack, expired cert, bad cipher)."))
                 break
     except Exception:
         pass
@@ -216,10 +211,10 @@ def run(domain: str) -> List[Dict[str, Any]]:
             tlsa_count = sum(1 for _ in answers)
             if tlsa_count > 0:
                 results.append(_pass("email_dane",
-                    f"DANE TLSA zapisi postoje ({tlsa_count} zapisa)",
-                    f"DANE TLSA records present ({tlsa_count} records)",
-                    f"DANE omogucava mail serveru posiljaoca da verifikuje sertifikat vaseg mail servera direktno kroz DNSSEC — zaobilazi se CA infrastruktura u potpunosti, sto je otporno na kompromitaciju CA-a.",
-                    f"DANE allows the sending mail server to verify your mail server's certificate directly through DNSSEC — bypassing the CA infrastructure entirely, which is resistant to CA compromise."))
+                                     f"DANE TLSA zapisi postoje ({tlsa_count} zapisa)",
+                                     f"DANE TLSA records present ({tlsa_count} records)",
+                                     "DANE omogucava mail serveru posiljaoca da verifikuje sertifikat vaseg mail servera direktno kroz DNSSEC — zaobilazi se CA infrastruktura u potpunosti, sto je otporno na kompromitaciju CA-a.",
+                                     "DANE allows the sending mail server to verify your mail server's certificate directly through DNSSEC — bypassing the CA infrastructure entirely, which is resistant to CA compromise."))
         except (dns.resolver.NoAnswer, dns.resolver.NXDOMAIN, dns.exception.Timeout):
             pass
         except Exception:

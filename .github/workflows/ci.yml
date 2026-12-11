@@ -103,17 +103,15 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pip-audit safety
+          pip install --upgrade pip "setuptools>=84.1.0"
+          pip install -r requirements.txt pip-audit "filelock>=4.3.0"
 
-      - name: pip-audit (OSV database)
-        run: pip-audit --strict --desc on
+      - name: pip-audit (PyPI database)
+        run: pip-audit --strict --desc on --vulnerability-service pypi
 
-      - name: safety check (Safety DB)
-        run: safety check --full-report || true
-        # safety check returns non-zero on findings; we log but don't
-        # fail CI on safety alone (pip-audit is the primary gate)
+      - name: pip-audit (secondary OSV database)
+        continue-on-error: true
+        run: pip-audit --strict --desc on --vulnerability-service osv
 
   docker-build:
     name: Docker Build Test

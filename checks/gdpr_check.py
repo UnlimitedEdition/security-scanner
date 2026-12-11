@@ -9,11 +9,10 @@ import re
 import sys
 import os
 import requests
-from urllib.parse import urlparse
 from typing import List, Dict, Any
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from security_utils import safe_head, UnsafeTargetError
+from security_utils import safe_head
 
 TIMEOUT = 7
 
@@ -66,18 +65,18 @@ def _check_privacy_policy(base_url, body, session):
 
     if found:
         results.append(_pass("gdpr_privacy_policy",
-            "Politika privatnosti pronadjena",
-            "Privacy policy found",
-            "Sajt ima link ka politici privatnosti, sto je obavezno po GDPR.",
-            "Site has a link to a privacy policy, which is mandatory under GDPR."))
+                             "Politika privatnosti pronadjena",
+                             "Privacy policy found",
+                             "Sajt ima link ka politici privatnosti, sto je obavezno po GDPR.",
+                             "Site has a link to a privacy policy, which is mandatory under GDPR."))
     else:
         results.append(_fail("gdpr_privacy_policy", "MEDIUM",
-            "Politika privatnosti nije pronadjena",
-            "Privacy policy not found",
-            "Nije pronadjen link ka politici privatnosti. GDPR zahteva jasno vidljivu politiku privatnosti na sajtu.",
-            "No privacy policy link found. GDPR requires a clearly visible privacy policy on the site.",
-            "Dodajte stranicu sa politikom privatnosti i linkujte je iz footer-a sajta.",
-            "Add a privacy policy page and link it from the site footer."))
+                             "Politika privatnosti nije pronadjena",
+                             "Privacy policy not found",
+                             "Nije pronadjen link ka politici privatnosti. GDPR zahteva jasno vidljivu politiku privatnosti na sajtu.",
+                             "No privacy policy link found. GDPR requires a clearly visible privacy policy on the site.",
+                             "Dodajte stranicu sa politikom privatnosti i linkujte je iz footer-a sajta.",
+                             "Add a privacy policy page and link it from the site footer."))
     return results
 
 
@@ -108,18 +107,18 @@ def _check_cookie_consent(consent_found):
     results = []
     if consent_found:
         results.append(_pass("gdpr_cookie_consent",
-            "Cookie consent mehanizam pronadjen",
-            "Cookie consent mechanism found",
-            "Sajt koristi cookie consent baner/dijalog, sto je obavezno po GDPR za sajtove koji koriste kolacice.",
-            "Site uses a cookie consent banner/dialog, which is mandatory under GDPR for sites using cookies."))
+                             "Cookie consent mehanizam pronadjen",
+                             "Cookie consent mechanism found",
+                             "Sajt koristi cookie consent baner/dijalog, sto je obavezno po GDPR za sajtove koji koriste kolacice.",
+                             "Site uses a cookie consent banner/dialog, which is mandatory under GDPR for sites using cookies."))
     else:
         results.append(_fail("gdpr_cookie_consent", "MEDIUM",
-            "Cookie consent mehanizam nije pronadjen",
-            "Cookie consent mechanism not found",
-            "Nije pronadjen cookie consent baner ni dijalog. GDPR zahteva da korisnici daju saglasnost pre postavljanja ne-esencijalnih kolacica.",
-            "No cookie consent banner or dialog found. GDPR requires users to give consent before setting non-essential cookies.",
-            "Implementirajte cookie consent resenje (npr. CookieConsent, OneTrust, Cookiebot).",
-            "Implement a cookie consent solution (e.g., CookieConsent, OneTrust, Cookiebot)."))
+                             "Cookie consent mehanizam nije pronadjen",
+                             "Cookie consent mechanism not found",
+                             "Nije pronadjen cookie consent baner ni dijalog. GDPR zahteva da korisnici daju saglasnost pre postavljanja ne-esencijalnih kolacica.",
+                             "No cookie consent banner or dialog found. GDPR requires users to give consent before setting non-essential cookies.",
+                             "Implementirajte cookie consent resenje (npr. CookieConsent, OneTrust, Cookiebot).",
+                             "Implement a cookie consent solution (e.g., CookieConsent, OneTrust, Cookiebot)."))
     return results
 
 
@@ -141,24 +140,24 @@ def _check_third_party_trackers(body, consent_found):
 
     if not found_trackers:
         results.append(_pass("gdpr_trackers",
-            "Nisu pronadjeni third-party trackeri",
-            "No third-party trackers found",
-            "Nije detektovan nijedan poznati third-party tracker na stranici.",
-            "No known third-party trackers detected on the page."))
+                             "Nisu pronadjeni third-party trackeri",
+                             "No third-party trackers found",
+                             "Nije detektovan nijedan poznati third-party tracker na stranici.",
+                             "No known third-party trackers detected on the page."))
     elif consent_found:
         results.append(_pass("gdpr_trackers",
-            f"Third-party trackeri sa cookie consent ({', '.join(found_trackers)})",
-            f"Third-party trackers with cookie consent ({', '.join(found_trackers)})",
-            f"Pronadjeni trackeri: {', '.join(found_trackers)}. Cookie consent mehanizam je prisutan, sto je u skladu sa GDPR.",
-            f"Trackers found: {', '.join(found_trackers)}. Cookie consent mechanism is present, which complies with GDPR."))
+                             f"Third-party trackeri sa cookie consent ({', '.join(found_trackers)})",
+                             f"Third-party trackers with cookie consent ({', '.join(found_trackers)})",
+                             f"Pronadjeni trackeri: {', '.join(found_trackers)}. Cookie consent mehanizam je prisutan, sto je u skladu sa GDPR.",
+                             f"Trackers found: {', '.join(found_trackers)}. Cookie consent mechanism is present, which complies with GDPR."))
     else:
         results.append(_fail("gdpr_trackers", "HIGH",
-            f"Third-party trackeri bez cookie consent ({', '.join(found_trackers)})",
-            f"Third-party trackers without cookie consent ({', '.join(found_trackers)})",
-            f"Pronadjeni trackeri: {', '.join(found_trackers)}, ali nije detektovan cookie consent mehanizam. Ovo je krsenje GDPR.",
-            f"Trackers found: {', '.join(found_trackers)}, but no cookie consent mechanism detected. This violates GDPR.",
-            "Dodajte cookie consent baner koji blokira trackere dok korisnik ne da saglasnost.",
-            "Add a cookie consent banner that blocks trackers until the user gives consent."))
+                             f"Third-party trackeri bez cookie consent ({', '.join(found_trackers)})",
+                             f"Third-party trackers without cookie consent ({', '.join(found_trackers)})",
+                             f"Pronadjeni trackeri: {', '.join(found_trackers)}, ali nije detektovan cookie consent mehanizam. Ovo je krsenje GDPR.",
+                             f"Trackers found: {', '.join(found_trackers)}, but no cookie consent mechanism detected. This violates GDPR.",
+                             "Dodajte cookie consent baner koji blokira trackere dok korisnik ne da saglasnost.",
+                             "Add a cookie consent banner that blocks trackers until the user gives consent."))
     return results
 
 
@@ -183,18 +182,18 @@ def _check_tracking_cookies(headers):
 
     if found_tracking:
         results.append(_fail("gdpr_tracking_cookies", "INFO",
-            f"Detektovani tracking kolacici: {', '.join(found_tracking)}",
-            f"Tracking cookies detected: {', '.join(found_tracking)}",
-            f"Pronadjeni su poznati tracking kolacici: {', '.join(found_tracking)}. Ovi kolacici zahtevaju saglasnost korisnika po GDPR.",
-            f"Known tracking cookies found: {', '.join(found_tracking)}. These cookies require user consent under GDPR.",
-            "Osigurajte da se tracking kolacici postavljaju tek nakon saglasnosti korisnika.",
-            "Ensure tracking cookies are only set after user consent."))
+                             f"Detektovani tracking kolacici: {', '.join(found_tracking)}",
+                             f"Tracking cookies detected: {', '.join(found_tracking)}",
+                             f"Pronadjeni su poznati tracking kolacici: {', '.join(found_tracking)}. Ovi kolacici zahtevaju saglasnost korisnika po GDPR.",
+                             f"Known tracking cookies found: {', '.join(found_tracking)}. These cookies require user consent under GDPR.",
+                             "Osigurajte da se tracking kolacici postavljaju tek nakon saglasnosti korisnika.",
+                             "Ensure tracking cookies are only set after user consent."))
     else:
         results.append(_pass("gdpr_tracking_cookies",
-            "Nisu pronadjeni poznati tracking kolacici",
-            "No known tracking cookies found",
-            "Nisu detektovani poznati tracking kolacici u Set-Cookie headerima.",
-            "No known tracking cookies detected in Set-Cookie headers."))
+                             "Nisu pronadjeni poznati tracking kolacici",
+                             "No known tracking cookies found",
+                             "Nisu detektovani poznati tracking kolacici u Set-Cookie headerima.",
+                             "No known tracking cookies detected in Set-Cookie headers."))
     return results
 
 
@@ -204,18 +203,18 @@ def _check_terms_of_service(body):
     tos_pattern = r'href=["\'][^"\']*(?:/terms|/uslovi|/terms-of-service|/tos)(?:[/"\'])'
     if re.search(tos_pattern, body, re.IGNORECASE):
         results.append(_pass("gdpr_tos",
-            "Uslovi koriscenja pronadjeni",
-            "Terms of service found",
-            "Sajt ima link ka uslovima koriscenja.",
-            "Site has a link to terms of service."))
+                             "Uslovi koriscenja pronadjeni",
+                             "Terms of service found",
+                             "Sajt ima link ka uslovima koriscenja.",
+                             "Site has a link to terms of service."))
     else:
         results.append(_fail("gdpr_tos", "LOW",
-            "Uslovi koriscenja nisu pronadjeni",
-            "Terms of service not found",
-            "Nije pronadjen link ka uslovima koriscenja. Preporucljivo je imati jasne uslove koriscenja na sajtu.",
-            "No terms of service link found. It is recommended to have clear terms of service on the site.",
-            "Dodajte stranicu sa uslovima koriscenja i linkujte je iz footer-a.",
-            "Add a terms of service page and link it from the footer."))
+                             "Uslovi koriscenja nisu pronadjeni",
+                             "Terms of service not found",
+                             "Nije pronadjen link ka uslovima koriscenja. Preporucljivo je imati jasne uslove koriscenja na sajtu.",
+                             "No terms of service link found. It is recommended to have clear terms of service on the site.",
+                             "Dodajte stranicu sa uslovima koriscenja i linkujte je iz footer-a.",
+                             "Add a terms of service page and link it from the footer."))
     return results
 
 
@@ -225,10 +224,10 @@ def _check_data_collection_forms(body):
     forms = re.findall(r'<form\s+[^>]*?>(.*?)</form>', body, re.IGNORECASE | re.DOTALL)
     if not forms:
         results.append(_pass("gdpr_forms",
-            "Nisu pronadjeni formulari za prikupljanje podataka",
-            "No data collection forms found",
-            "Na stranici nisu pronadjeni formulari sa osetljivim poljima.",
-            "No forms with sensitive fields found on the page."))
+                             "Nisu pronadjeni formulari za prikupljanje podataka",
+                             "No data collection forms found",
+                             "Na stranici nisu pronadjeni formulari sa osetljivim poljima.",
+                             "No forms with sensitive fields found on the page."))
         return results
 
     sensitive_pattern = r'<input\s+[^>]*type=["\'](?:email|password|tel)["\']'
@@ -254,24 +253,24 @@ def _check_data_collection_forms(body):
 
     if insecure_forms:
         results.append(_fail("gdpr_forms", "HIGH",
-            f"Formular salje podatke preko nezasticene konekcije (HTTP)",
-            f"Form submits data over insecure connection (HTTP)",
-            f"Pronadjen formular sa osetljivim poljima (email/lozinka/telefon) koji salje podatke na HTTP URL: {insecure_forms[0][:60]}. Ovo izlaze korisnicke podatke presretanju.",
-            f"Found form with sensitive fields (email/password/phone) submitting data to HTTP URL: {insecure_forms[0][:60]}. This exposes user data to interception.",
-            "Promenite form action na HTTPS URL i omogucite HTTPS na celom sajtu.",
-            "Change form action to an HTTPS URL and enable HTTPS across the entire site."))
+                             "Formular salje podatke preko nezasticene konekcije (HTTP)",
+                             "Form submits data over insecure connection (HTTP)",
+                             f"Pronadjen formular sa osetljivim poljima (email/lozinka/telefon) koji salje podatke na HTTP URL: {insecure_forms[0][:60]}. Ovo izlaze korisnicke podatke presretanju.",
+                             f"Found form with sensitive fields (email/password/phone) submitting data to HTTP URL: {insecure_forms[0][:60]}. This exposes user data to interception.",
+                             "Promenite form action na HTTPS URL i omogucite HTTPS na celom sajtu.",
+                             "Change form action to an HTTPS URL and enable HTTPS across the entire site."))
     elif secure_forms > 0:
         results.append(_pass("gdpr_forms",
-            f"Formulari koriste bezbednu konekciju ({secure_forms} formulara)",
-            f"Forms use secure connection ({secure_forms} forms)",
-            "Formulari sa osetljivim poljima koriste HTTPS za slanje podataka.",
-            "Forms with sensitive fields use HTTPS for data submission."))
+                             f"Formulari koriste bezbednu konekciju ({secure_forms} formulara)",
+                             f"Forms use secure connection ({secure_forms} forms)",
+                             "Formulari sa osetljivim poljima koriste HTTPS za slanje podataka.",
+                             "Forms with sensitive fields use HTTPS for data submission."))
     else:
         results.append(_pass("gdpr_forms",
-            "Formulari bez osetljivih polja",
-            "Forms without sensitive fields",
-            "Pronadjeni formulari ne sadrze osetljiva polja (email, lozinka, telefon).",
-            "Found forms do not contain sensitive fields (email, password, phone)."))
+                             "Formulari bez osetljivih polja",
+                             "Forms without sensitive fields",
+                             "Pronadjeni formulari ne sadrze osetljiva polja (email, lozinka, telefon).",
+                             "Found forms do not contain sensitive fields (email, password, phone)."))
     return results
 
 
@@ -280,18 +279,18 @@ def _check_https(base_url):
     results = []
     if base_url.startswith("https://"):
         results.append(_pass("gdpr_https",
-            "Sajt koristi HTTPS",
-            "Site uses HTTPS",
-            "Sav saobracaj je enkriptovan putem HTTPS, sto stiti podatke korisnika u prenosu.",
-            "All traffic is encrypted via HTTPS, protecting user data in transit."))
+                             "Sajt koristi HTTPS",
+                             "Site uses HTTPS",
+                             "Sav saobracaj je enkriptovan putem HTTPS, sto stiti podatke korisnika u prenosu.",
+                             "All traffic is encrypted via HTTPS, protecting user data in transit."))
     else:
         results.append(_fail("gdpr_https", "HIGH",
-            "Sajt ne koristi HTTPS",
-            "Site does not use HTTPS",
-            "Sajt koristi HTTP umesto HTTPS. Svi podaci, ukljucujuci lozinke i licne podatke, se salju u cistom tekstu.",
-            "Site uses HTTP instead of HTTPS. All data, including passwords and personal information, is sent in plain text.",
-            "Omogucite HTTPS sa validnim SSL/TLS sertifikatom. Koristite Let's Encrypt za besplatne sertifikate.",
-            "Enable HTTPS with a valid SSL/TLS certificate. Use Let's Encrypt for free certificates."))
+                             "Sajt ne koristi HTTPS",
+                             "Site does not use HTTPS",
+                             "Sajt koristi HTTP umesto HTTPS. Svi podaci, ukljucujuci lozinke i licne podatke, se salju u cistom tekstu.",
+                             "Site uses HTTP instead of HTTPS. All data, including passwords and personal information, is sent in plain text.",
+                             "Omogucite HTTPS sa validnim SSL/TLS sertifikatom. Koristite Let's Encrypt za besplatne sertifikate.",
+                             "Enable HTTPS with a valid SSL/TLS certificate. Use Let's Encrypt for free certificates."))
     return results
 
 

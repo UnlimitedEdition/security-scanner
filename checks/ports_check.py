@@ -6,7 +6,7 @@ Checks if database/service ports are accidentally exposed to the internet.
 Passive TCP connect check — no exploitation, no data sent.
 """
 import socket
-from typing import List, Dict, Any, Optional, Tuple
+from typing import List, Dict, Any
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 TIMEOUT = 3
@@ -34,6 +34,7 @@ def _looks_like_cdn(host: str, port: int) -> bool:
             return any(marker in data for marker in CDN_HEADER_MARKERS)
     except Exception:
         return False
+
 
 DANGEROUS_PORTS = [
     (3306, "MySQL baza podataka", "CRITICAL",

@@ -17,7 +17,6 @@ mode parameter (gate-before-scan model from migrations 014/015):
                        summary alone.
 """
 import re
-import requests
 from typing import List, Dict, Any
 
 

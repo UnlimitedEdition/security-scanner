@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-page-locale="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Performance Guide: Speed and Core Web Vitals</title>
+  <meta name="description" content="Learn where to start with slow websites: measure Core Web Vitals, then improve images, caching and delivery.">
+
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://security-skener.gradovi.rs/en/blog-performance">
+
+
+  <link rel="alternate" hreflang="sr" href="https://security-skener.gradovi.rs/blog-performance"><link rel="alternate" hreflang="en" href="https://security-skener.gradovi.rs/en/blog-performance"><link rel="alternate" hreflang="x-default" href="https://security-skener.gradovi.rs/blog-performance"><meta property="og:type" content="article">
+  <meta property="og:title" content="Website Performance Guide: Speed and Core Web Vitals">
+  <meta property="og:description" content="Learn where to start with slow websites: measure Core Web Vitals, then improve images, caching and delivery.">
+  <meta property="og:url" content="https://security-skener.gradovi.rs/en/blog-performance">
+  <meta property="og:site_name" content="Web Security Scanner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:image" content="https://security-skener.gradovi.rs/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Web Security Scanner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Performance Guide: Speed and Core Web Vitals">
+  <meta name="twitter:description" content="Learn where to start with slow websites: measure Core Web Vitals, then improve images, caching and delivery.">
+  <meta name="twitter:image" content="https://security-skener.gradovi.rs/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://security-skener.gradovi.rs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Website Performance Guide: Speed and Core Web Vitals",
+      "item": "https://security-skener.gradovi.rs/en/blog-performance"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Website Performance: Speed and Core Web Vitals",
+  "author": {
+    "@type": "Person",
+    "name": "Toske",
+    "url": "https://toske-programer.web.app"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Web Security Scanner",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://security-skener.gradovi.rs/logo.png"
+    }
+  },
+  "datePublished": "2026-04-08",
+  "dateModified": "2026-12-07",
+  "description": "Learn where to start with slow websites: measure Core Web Vitals, then improve images, caching and delivery.",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://security-skener.gradovi.rs/en/blog-performance"
+  }
+}
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog-common.css">
+  <style>
+    .article-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .article-card { background: #12152a; border: 1px solid #252a4a; border-radius: 10px; padding: 1.2rem; transition: all 0.2s; text-decoration: none; display: block; }
+    .article-card:hover { border-color: #6c63ff; transform: translateY(-2px); box-shadow: 0 4px 20px rgba(108,99,255,0.15); }
+    .article-card h3 { color: #e8eaf6; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .article-card p { color: #7b83a6; font-size: 0.82rem; margin: 0; line-height: 1.5; }
+    .article-card .card-tag { display: inline-block; background: #1a1e38; color: #6c63ff; font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body class="lang-en">
+<div class="blog-layout">
+  <aside class="timeline-nav">
+
+    <div class="en"><div class="timeline-title">Contents</div><ol id="timeline-en"></ol></div>
+  </aside>
+  <main class="blog-content">
+
+  <nav class="guide-language" aria-label="Page language"><a href="/blog-performance" lang="sr" hreflang="sr">Srpski</a><a href="/en/blog-performance" lang="en" hreflang="en" aria-current="page">English</a></nav><div class="en">
+    <h1>Website Performance: Speed and Core Web Vitals</h1>
+    <p class="subtitle">Everything about loading speed: Core Web Vitals, optimization and 6 detailed guides</p>
+    <p class="direct-answer">Your website's loading speed directly affects three things: Google rankings (Core Web Vitals have been an official ranking factor since June 2021), conversions, and visitor retention. This guide covers Core Web Vitals, image optimization, caching, compression, CDN, and lazy loading across 6 detailed tutorials.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">53%</div><div class="stat-label">Users leave after 3s</div></div>
+      <div class="stat-card"><div class="stat-num">7%</div><div class="stat-label">Less conversions per second delay</div></div>
+      <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Detailed guides</div></div>
+      <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">Performance checks</div></div>
+    </div>
+
+    <span id="perf1" aria-hidden="true"></span><h2 id="perf1e">1. Why does website speed matter?</h2>
+    <p>Your website's loading speed directly impacts three key aspects of your online presence:</p>
+    <ul>
+      <li><strong>Conversions</strong> — research shows that every second of loading delay reduces conversions by 7%. Amazon found that 100ms of additional latency would cost 1% of annual sales.</li>
+      <li><strong>SEO rankings</strong> — Google uses page speed as a direct ranking factor. Since 2021, Core Web Vitals have been an official part of the search algorithm.</li>
+      <li><strong>User experience (UX)</strong> — 53% of mobile users abandon a site that takes longer than 3 seconds to load. A fast site means satisfied visitors who return.</li>
+    </ul>
+
+    <span id="perf2" aria-hidden="true"></span><h2 id="perf2e">2. Core Web Vitals — key metrics</h2>
+    <p>Google has defined three key metrics that measure user experience on a website:</p>
+    <ul>
+      <li><strong>LCP (Largest Contentful Paint)</strong> — measures how quickly the largest visible element loads on the page (image, video, text block). Target: under 2.5 seconds.</li>
+      <li><strong>CLS (Cumulative Layout Shift)</strong> — measures visual stability of the page, i.e., how much elements shift during loading. Target: below 0.1. Fixed dimensions for images and ads solve most issues.</li>
+      <li><strong>INP (Interaction to Next Paint)</strong> — measures page responsiveness to user interactions (clicks, taps, text input). Target: under 200 milliseconds. Replaced the older FID metric as of March 2024.</li>
+    </ul>
+    <p>You can track these metrics in Google Search Console, under the "Core Web Vitals" section.</p>
+
+    <span id="perf3" aria-hidden="true"></span><h2 id="perf3e">3. Speed optimization techniques</h2>
+    <p>Concrete steps that can dramatically speed up your site:</p>
+    <ul>
+      <li><strong>Image compression</strong> — use modern formats like WebP or AVIF instead of PNG/JPEG. Tools like Squoosh or TinyPNG can reduce image size by 60-80% without visible quality loss.</li>
+      <li><strong>Browser caching</strong> — set Cache-Control and Expires headers so the browser stores static resources (CSS, JS, images) locally instead of downloading them on every visit.</li>
+      <li><strong>Lazy loading</strong> — load images and iframe elements only when the user scrolls to them. Simply add the <code>loading="lazy"</code> attribute to img and iframe tags.</li>
+      <li><strong>CDN (Content Delivery Network)</strong> — distribute content to servers worldwide. Visitors receive content from the nearest server, dramatically reducing latency.</li>
+      <li><strong>CSS and JS minification</strong> — remove unnecessary whitespace, comments, and unused code. Tools like Terser (JS) and cssnano (CSS) automate this process.</li>
+      <li><strong>Gzip/Brotli compression</strong> — enable server-side compression to reduce data transfer size by 70-90%.</li>
+    </ul>
+
+    <span id="perf4" aria-hidden="true"></span><h2 id="perf4e">4. Performance measurement tools</h2>
+    <p>Use these tools to analyze and monitor your site's speed:</p>
+    <ul>
+      <li><strong>Google Lighthouse</strong> — built into Chrome DevTools (F12 &gt; Lighthouse tab). Provides a comprehensive report on performance, accessibility, SEO, and best practices with a score from 0 to 100.</li>
+      <li><strong>PageSpeed Insights</strong> — Google's online tool that analyzes a page and provides recommendations. Shows both real user data (CrUX) and lab tests.</li>
+      <li><strong>WebPageTest</strong> — an advanced tool that allows testing from different locations, browsers, and connection speeds. Provides detailed loading waterfall diagrams.</li>
+      <li><strong>GTmetrix</strong> — combines data from various sources and displays performance history over time.</li>
+    </ul>
+
+    <span id="perf5" aria-hidden="true"></span><h2 id="perf5e">5. Our detailed guides</h2>
+    <div class="article-cards">
+      <a href="/blog-perf-cwv" class="article-card">
+        <span class="card-tag">Metrics</span><h3>Core Web Vitals</h3>
+        <p>LCP, CLS, INP in detail: how to measure, optimize and track in Search Console.</p>
+      </a>
+      <a href="/blog-perf-images" class="article-card">
+        <span class="card-tag">Images</span><h3>Image Optimization</h3>
+        <p>WebP, AVIF, srcset, lazy loading, image CDN, Squoosh, width/height for CLS.</p>
+      </a>
+      <a href="/blog-perf-cache" class="article-card">
+        <span class="card-tag">Cache</span><h3>HTTP Caching</h3>
+        <p>Cache-Control, ETag, CDN cache, Service Worker, cache-busting strategies.</p>
+      </a>
+      <a href="/blog-perf-compression" class="article-card">
+        <span class="card-tag">Compression</span><h3>Gzip &amp; Brotli</h3>
+        <p>HTTP compression: Gzip vs Brotli, Nginx/Apache/Express config, benchmarks.</p>
+      </a>
+      <a href="/blog-perf-cdn" class="article-card">
+        <span class="card-tag">CDN</span><h3>Content Delivery Network</h3>
+        <p>Cloudflare, AWS CloudFront, Vercel Edge. Setup, DDoS protection, cache invalidation.</p>
+      </a>
+      <a href="/blog-perf-lazy" class="article-card">
+        <span class="card-tag">Loading</span><h3>Lazy Loading</h3>
+        <p>Native lazy loading, Intersection Observer, code splitting, fetchpriority.</p>
+      </a>
+    </div>
+
+    <span id="perf6" aria-hidden="true"></span><h2 id="perf6e">6. What our scanner measures</h2>
+    <p>Our <a href="/?lang=en#provera">Web Security Scanner</a> checks 9 performance aspects:</p>
+    <ul>
+      <li>TTFB, page size, Gzip/Brotli compression</li>
+      <li>Cache-Control headers, external resources count</li>
+      <li>Image optimization, lazy loading, minification</li>
+      <li>HTTP/2 support</li>
+    </ul>
+    <a href="/?lang=en#provera" class="cta">Check your site's performance →</a>
+  </div>
+
+  </main>
+</div>
+<script src="/blog-common.js" defer></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ Redis, databases, etc.) and exfiltrate or mutate internal state.
 import ipaddress
 import socket
 from urllib.parse import urlparse, urljoin
-from typing import Tuple, Optional
+from typing import Tuple
 
 import requests
 

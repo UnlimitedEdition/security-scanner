@@ -8,14 +8,13 @@ IMPORTANT: Uses content fingerprinting to avoid false positives.
 Shared hosting often exposes cPanel/phpMyAdmin at server level — we verify
 that the content ACTUALLY belongs to that specific tool before flagging.
 """
-import re
 import sys
 import os
 import requests
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from security_utils import safe_get, UnsafeTargetError
+from security_utils import safe_get
 
 TIMEOUT = 7
 
@@ -190,13 +189,13 @@ def run(base_url: str, session: requests.Session) -> List[Dict[str, Any]]:
             rec = f"Odmah blokirajte {path} u web server konfiguraciji. Nikad ne ostavljajte DB alate na javnoj putanji."
             rec_en = f"Immediately block {path} in your web server config. Never leave DB tools on a public path."
         elif "wp-admin" in path or "wp-login" in path:
-            desc = f"WordPress admin panel je dostupan svima. Napadači automatski skeniraju /wp-admin/ i pokušavaju brute-force napade."
-            desc_en = f"WordPress admin panel is accessible to everyone. Attackers automatically scan /wp-admin/ and attempt brute-force attacks."
+            desc = "WordPress admin panel je dostupan svima. Napadači automatski skeniraju /wp-admin/ i pokušavaju brute-force napade."
+            desc_en = "WordPress admin panel is accessible to everyone. Attackers automatically scan /wp-admin/ and attempt brute-force attacks."
             rec = "Dodajte IP ograničenje za /wp-admin/ u .htaccess ili Nginx. Koristite plugin poput 'Limit Login Attempts'."
             rec_en = "Add IP restriction for /wp-admin/ in .htaccess or Nginx. Use a plugin like 'Limit Login Attempts'."
         elif "administrator" in path:
-            desc = f"Joomla admin panel je javno dostupan. Skeneri rutinski probaju /administrator/ na svim sajtovima."
-            desc_en = f"Joomla admin panel is publicly accessible. Scanners routinely probe /administrator/ on all sites."
+            desc = "Joomla admin panel je javno dostupan. Skeneri rutinski probaju /administrator/ na svim sajtovima."
+            desc_en = "Joomla admin panel is publicly accessible. Scanners routinely probe /administrator/ on all sites."
             rec = "Promenite URL admin panela ili dodajte HTTP Basic Auth ispred /administrator/."
             rec_en = "Change the admin panel URL or add HTTP Basic Auth in front of /administrator/."
         else:
